@@ -169,7 +169,7 @@ void MY_PID_Init(void)
     _PID_Init(&PID_YAW, 0.008f, 0.0f, 0.001f, 22.0f, -22.0f);
 	
   /*PID参数初始化*/
-    _PID_Init(&PID_1, 0.1f, 0.0f, 0.01f, 20.0f, -20.0f);    //高度环
+    _PID_Init(&PID_1, 0.15f, 0.0f, 0.01f, 30.0f, -30.0f);    //高度环
     _PID_Init(&PID_2, 0.9f, 0.0f, 0.01f, 10.0f, -10.0f);    //距离环
     _PID_Init(&PID_3, 0.015f, 0.0f, 0.005f, 10.0f, -10.0f);   //旋转环
 }
