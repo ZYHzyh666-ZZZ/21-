@@ -68,12 +68,12 @@ u8 All_Init()
 	Create_System();
 	/*-----------------------------------*/
 	//初始化定时中断
-	DrvTimerFcInit();
+	// DrvTimerFcInit();
 	//地面站初始化
 	HMI_other_init();
 
 	//初始化完成，返回1
-	MY_BEEP_ON(50);
+	// MY_BEEP_ON(50);
 	LAZER_1_ON;
 	LAZER_2_ON;
 	return (1);

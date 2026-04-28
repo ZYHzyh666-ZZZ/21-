@@ -312,16 +312,16 @@ void ESC_Output(u8 unlocked)
 
 
 
-uint16_t Bat_data;
+// uint16_t Bat_data;
 //定时1ms调用
 void ANO_LX_Task()
 {
-	static u16 tmp_cnt[2];
-	//计10ms
-	tmp_cnt[0]++;
-	tmp_cnt[0] %= 10;
-	if (tmp_cnt[0] == 0)
-	{
+	// static u16 tmp_cnt[2];
+	// //计10ms
+	// tmp_cnt[0]++;
+	// tmp_cnt[0] %= 10;
+	// if (tmp_cnt[0] == 0)
+	// {
 		// //遥控输入
 		// DrvRcInputTask(0.01f);
 		// //遥控数据处理
@@ -339,7 +339,7 @@ void ANO_LX_Task()
 		// 	// Bat_Voltage_Data_Handle();
 		// 	INA226_Read(&Bat_data);
 		// }
-	}
+	// }
 //	//解析串口接收到的数据
 //	DrvUartDataCheck();
 	//外部传感器数据处理（光流/T256）

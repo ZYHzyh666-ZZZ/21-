@@ -169,9 +169,9 @@ void MY_PID_Init(void)
     _PID_Init(&PID_YAW, 0.008f, 0.0f, 0.001f, 22.0f, -22.0f);
 	
   /*PID参数初始化*/
-    _PID_Init(&PID_1, 0.1f, 0.0f, 0.01f, 20.0f, -20.0f);  //高度环
-    _PID_Init(&PID_2, 0.8f, 0.0f, 0.01f, 10.0f, -10.0f);   //距离环
-    _PID_Init(&PID_3, 0.2f, 0.0f, 0.01f, 15.0f, -15.0f);    //旋转环
+    _PID_Init(&PID_1, 0.1f, 0.0f, 0.01f, 20.0f, -20.0f);    //高度环
+    _PID_Init(&PID_2, 0.9f, 0.0f, 0.01f, 10.0f, -10.0f);    //距离环
+    _PID_Init(&PID_3, 0.015f, 0.0f, 0.005f, 10.0f, -10.0f);   //旋转环
 }
 
 
@@ -216,13 +216,13 @@ int PID_calculate_user_high(float exp)//高度PID计算
         }
         else if(ano_of.of_alt_cm < 60 && ano_of.of_alt_cm >= 35)
         {
-            PID_HIGH.limit_max = 25.0f;
-            PID_HIGH.limit_min = -20.0f;
+            PID_HIGH.limit_max = 28.0f;
+            PID_HIGH.limit_min = -28.0f;
         }
         else if(ano_of.of_alt_cm < 35 && ano_of.of_alt_cm > 0)
         {
-            PID_HIGH.limit_max = 35.0f;
-            PID_HIGH.limit_min = -35.0f;
+            PID_HIGH.limit_max = 40.0f;
+            PID_HIGH.limit_min = -40.0f;
         }
         else
         {
@@ -271,10 +271,14 @@ int PID1_updata(float exp)
 int PID2_updata(float exp)
 {
   float e_exp = 0;
-  if(exp > -2 && exp < 2)
+  if(exp > -2 && exp < 0)
     e_exp = 0;
   else
     e_exp = exp;
+
+  if(PID2_flag == 1)
+    e_exp = e_exp * 0.4f;
+
   return _PID_Traditional_computing(PID_2, e_exp);//传统式PID
 }
 
@@ -290,7 +294,7 @@ int PID2_updata(float exp)
 int PID3_updata(float exp)
 {
   float e_exp = 0;
-  if(exp > -10 && exp < 10)
+  if(exp > -12 && exp < 12)
     e_exp = 0;
   else
     e_exp = exp;

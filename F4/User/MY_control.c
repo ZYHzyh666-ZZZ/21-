@@ -9,11 +9,11 @@ My_mission_task task_mission_1[]=
     {mission_1_2,3.0f},
     {mission_1_3,3.0f},
 	{mission_1_4,1.0f},
-	{mission_1_5,2.0f},
+	{mission_1_5,5.0f},
 	{mission_1_6,2.0f},
-	{mission_1_7,15.0f},
-	{mission_1_8,2.0f},
-	// {mission_1_9,2.0f},//3
+	{mission_1_7,2.0f},
+	{mission_1_8,10.0f},
+	{mission_1_9,2.0f},//3
 	// {mission_1_10,2.0f},//2
 	// {mission_1_11,2.0f},//1
 	// {mission_1_12,2.0f},//降落点
@@ -231,94 +231,85 @@ void mission_1_4(void)//旋转
 {
 	if(takeoff_once == 0)
 	{
-		postion_target_z = 146;
+		postion_target_z = 145;
+		PID2_flag = 1;
+		takeoff_once = 1;
+
+	}
+	// postion_target_z =  MY_fly.C_system.z + PID1_updata(location[0]);
+
+	Set_High(postion_target_z);
+	if(task_1.mission_times < 3.0f)//巡线3s内
+		mode_Hold_Yaw(Yaw_target);				//保持航向角稳定
+	else
+		Program_Ctrl_User_Set_YAWdps(-5);//旋转速度
+	Program_Ctrl_User_Set_HXYcmps(velocity_target_x,velocity_target_y);
+		// Program_Ctrl_User_Set_HXYcmps(velocity_target_x,0);
+	
+	if(_time_ok(task_1) && abs(Angle_calculation(Yaw_target/100.f,MY_fly.body.yaw)) > 175)
+	{
+		task_1.finish = 1;
+		PID2_flag = 0;
+		takeoff_once = 0;
+		ANO_DT_SendString(2,"zhuan OK!");
+		return;
+	}
+}
+
+void mission_1_5(void)//悬停
+{
+	if(takeoff_once == 0)
+	{
+		postion_target_z = 150;
+		Yaw_target = MY_fly.body.yaw * 100.f;
 		PID2_flag = 1;
 		takeoff_once = 1;
 	}
 	// postion_target_z =  MY_fly.C_system.z + PID1_updata(location[0]);
 
 	Set_High(postion_target_z);
-	// Program_Ctrl_User_Set_YAWdps(-5);//旋转速度
+
 	mode_Hold_Yaw(Yaw_target);				//保持航向角稳定
+
 	Program_Ctrl_User_Set_HXYcmps(velocity_target_x,velocity_target_y);
 		// Program_Ctrl_User_Set_HXYcmps(velocity_target_x,0);
 	
-	if(_time_ok(task_1) && abs(Angle_calculation(Yaw_target/100.f,MY_fly.body.yaw)) > 90)
+	if(_time_ok(task_1))
 	{
 		task_1.finish = 1;
 		PID2_flag = 0;
 		takeoff_once = 0;
 		ANO_DT_SendString(2,"zhuan OK!");
-		Move_stop();
 		return;
 	}
 }
 
-void mission_1_5(void)//巡线
+void mission_1_6(void)//巡线
 {
 	if(takeoff_once == 0)
 	{
-		postion_target_z = 0;
-		MY_HMI.TARGET_position.Z = postion_target_z;
+		// postion_target_z = Default_height;
+		camera_flag[1] = 0;
+		PID1_flag = 1;
+
+		width[0] = 0;
+		location[0] = 0;
+		takeoff_once = 1;
+	}
+
+	mode_Hold_Yaw(Yaw_target);				//保持航向角稳定
+	Set_High(postion_target_z);
+	Program_Ctrl_User_Set_HXYcmps(velocity_target_x,-10);
+
+	if(task_1.mission_times < 3.0f)//巡线3s内
+		camera_flag[1] = 0;
+	if(_time_ok(task_1) && camera_flag[1])
+	{
+		task_1.finish = 1;
+		PID1_flag = 0;
+		takeoff_once = 0;
 		Move_stop();
-		begin_land = 1;		
-		takeoff_once = 1;
-	}
-
-	Set_High(postion_target_z);
-	if(ano_of.of_alt_cm < 25 && _time_ok(task_1))
-	{
-		task_1.finish = 1;
-		takeoff_once = 0;
-		FC_Lock();
-		ANO_DT_SendString(2,"land_OK!");
-		return;
-	}
-
-
-
-	// if(takeoff_once == 0)
-	// {
-	// 	// postion_target_z = Default_height;
-	// 	Yaw_target = change_angle_range(Yaw_target + 18000);
-	// 	camera_flag[1] = 0;
-	// 	PID1_flag = 1;
-	// 	takeoff_once = 1;
-	// }
-
-	// mode_Hold_Yaw(Yaw_target);				//保持航向角稳定
-	// Set_High(postion_target_z);
-	// Program_Ctrl_User_Set_HXYcmps(velocity_target_x,-10);
-
-	// if(task_1.mission_times < 3.0f)//巡线3s内
-	// 	camera_flag[1] = 0;
-	// if(_time_ok(task_1) && camera_flag[1])
-	// {
-	// 	task_1.finish = 1;
-	// 	PID1_flag = 0;
-	// 	takeoff_once = 0;
-	// 	ANO_DT_SendString(2,"find OK!");
-	// 	return;
-	// }
-}
-
-void mission_1_6(void)//降落
-{
-	if(takeoff_once == 0)
-	{
-		postion_target_z = 0;
-		MY_HMI.TARGET_position.Z = postion_target_z;
-		begin_land = 1;		
-		takeoff_once = 1;
-	}
-
-	Set_High(postion_target_z);
-	if(ano_of.of_alt_cm < 25 && _time_ok(task_1))
-	{
-		task_1.finish = 1;
-		takeoff_once = 0;
-		FC_Lock();
-		ANO_DT_SendString(2,"land_OK!");
+		ANO_DT_SendString(2,"find OK!");
 		return;
 	}
 }
@@ -327,20 +318,27 @@ void mission_1_7(void)//绕另一根杆
 {
 	if(takeoff_once == 0)
 	{
-		postion_target_z = Default_height;
+		postion_target_z = 145;
+		PID2_flag = 1;
 		takeoff_once = 1;
 
 	}
+	// postion_target_z =  MY_fly.C_system.z + PID1_updata(location[0]);
 
 	Set_High(postion_target_z);
-
-
-	if(_time_ok(task_1))
+	if(task_1.mission_times < 3.0f)//巡线3s内
+		mode_Hold_Yaw(Yaw_target);				//保持航向角稳定
+	else
+		Program_Ctrl_User_Set_YAWdps(-5);//旋转速度
+	Program_Ctrl_User_Set_HXYcmps(velocity_target_x,velocity_target_y);
+		// Program_Ctrl_User_Set_HXYcmps(velocity_target_x,0);
+	
+	if(_time_ok(task_1) && abs(Angle_calculation(Yaw_target/100.f,MY_fly.body.yaw)) > 175)
 	{
 		task_1.finish = 1;
+		PID2_flag = 0;
 		takeoff_once = 0;
-		ANO_DT_SendString(2,"yuan OK!");
-		Move_stop();
+		ANO_DT_SendString(2,"zhuan OK!");
 		return;
 	}
 }
@@ -349,10 +347,41 @@ void mission_1_8(void)//降落
 {
 	if(takeoff_once == 0)
 	{
+		// postion_target_z = Default_height;
+		camera_flag[1] = 0;
+		PID1_flag = 1;
+
+		width[0] = 0;
+		location[0] = 0;
+		takeoff_once = 1;
+	}
+
+	mode_Hold_Yaw(Yaw_target);				//保持航向角稳定
+	Set_High(postion_target_z);
+	Program_Ctrl_User_Set_HXYcmps(velocity_target_x,-10);
+
+	if(task_1.mission_times < 3.0f)//巡线3s内
+		camera_flag[1] = 0;
+	if(_time_ok(task_1))
+	{
+		task_1.finish = 1;
+		PID1_flag = 0;
+		takeoff_once = 0;
+		Move_stop();
+		ANO_DT_SendString(2,"find OK!");
+		return;
+	}
+}
+
+void mission_1_9(void)//降落
+{
+	if(takeoff_once == 0)//
+	{
 		postion_target_z = 0;
 		MY_HMI.TARGET_position.Z = postion_target_z;
 		begin_land = 1;		
 		takeoff_once = 1;
+		Move_stop();
 	}
 
 	Set_High(postion_target_z);

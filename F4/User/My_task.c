@@ -99,6 +99,9 @@ void start_task(void *pvParameters)
 				(UBaseType_t    )User_TASK_PRIO,
 				(TaskHandle_t*  )&User_Handler); 
 
+
+    MY_BEEP_ON(50);
+
 	xTimerStart(user_200Hz_Handle,0);	//开启周期定时器
     vTaskDelete(StartTask_Handler); //删除开始任务
     taskEXIT_CRITICAL();            //退出临界区
@@ -297,7 +300,7 @@ void ESC_Out_task(void *pvParameters)
 	while(1)
     {		
 	    ESC_Output(1); //unlocked
-        
+
         vTaskDelay(1);
     }
 }
