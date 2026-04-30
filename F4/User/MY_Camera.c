@@ -6,7 +6,7 @@
 
 #define Width_0_baseline 12
 #define Width_1_baseline 23
-#define Location_0_baseline 240
+#define Location_0_baseline 200
 #define Location_1_baseline 320
 
 char camera_data[20] = {0};

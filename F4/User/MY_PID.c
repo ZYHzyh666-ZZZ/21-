@@ -169,9 +169,9 @@ void MY_PID_Init(void)
     _PID_Init(&PID_YAW, 0.008f, 0.0f, 0.001f, 22.0f, -22.0f);
 	
   /*PID参数初始化*/
-    _PID_Init(&PID_1, 0.15f, 0.0f, 0.01f, 30.0f, -30.0f);    //高度环
-    _PID_Init(&PID_2, 0.9f, 0.0f, 0.01f, 10.0f, -10.0f);    //距离环
-    _PID_Init(&PID_3, 0.015f, 0.0f, 0.005f, 10.0f, -10.0f);   //旋转环
+    _PID_Init(&PID_1, 0.1f, 0.0f, 0.01f, 20.0f, -20.0f);      //高度环
+    _PID_Init(&PID_2, 0.9f, 0.0f, 0.01f, 10.0f, -10.0f);      //距离环
+    _PID_Init(&PID_3, 0.06f, 0.0f, 0.001f, 15.0f, -15.0f);    //旋转环
 }
 
 
@@ -294,11 +294,11 @@ int PID2_updata(float exp)
 int PID3_updata(float exp)
 {
   float e_exp = 0;
-  if(exp > -12 && exp < 12)
+  if(exp > -40 && exp < 40)
     e_exp = 0;
   else
     e_exp = exp;
-  return _PID_Traditional_computing(PID_3, e_exp);//增量式PID
+  return _PID_Traditional_computing(PID_3, e_exp);//传统式PID
 }
 
 /**
