@@ -46,6 +46,10 @@ void Radar_Updata(void)
             Radar.Location_Y /= 1000.0f;
             Radar.Location_Z /= 1000.0f;
 
+            Radar.Location_X *= -1;
+            Radar.Location_Y *= -1;
+            Radar.Location_Z *= 1;
+
             Radar.Velocity_X = Radar_datadel(buf[10]) * (buf[11] << 8 | buf[12]);
             Radar.Velocity_Y = Radar_datadel(buf[13]) * (buf[14] << 8 | buf[15]);
             Radar.Velocity_Z = Radar_datadel(buf[16]) * (buf[17] << 8 | buf[18]);
@@ -73,6 +77,7 @@ void Radar_Updata(void)
                                     (int)(Radar.Velocity_Y),
                                     (int)(Radar.Velocity_Z)
                             );
+        // Printf_uart2("%f/%f/%f\n",Radar.Location_X*100,Radar.Location_Y*100,Radar.Location_Z*100);
 
     }
     else if(buf[0] == 0x0B)

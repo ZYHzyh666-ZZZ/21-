@@ -381,10 +381,11 @@ static float ANO_work[3] = {0};
 static u8 flag = 0, green_last = 0;
 void user_200Hz(TimerHandle_t xTimer)
 {
-    if(User_times_count++ == 400)//4000ms
+    if(User_times_count++ == 200)//4000ms
     {
         User_times_count = 0;
-        MY_Lazer_2_ON(4);
+
+        MY_Lazer_2_ON(2);
     }
     if(User_times_count % 10 == 0)//50ms
     {

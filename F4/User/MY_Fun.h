@@ -17,6 +17,6 @@ extern _position_st* map_go;
 extern _position_st* map_work;
 
 void MAP_init(s16 x,s16 y);//A点坐标21号
-u8 MAP_updata(_position_st* dat);//map更新
+u8 MAP_updata(u8 dat);//map更新
 
 #endif

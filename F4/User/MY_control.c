@@ -152,16 +152,55 @@ void mission_1_1(void)//起飞
 {
 	if(takeoff_once == 0)
 	{
-		postion_target_z = Default_height;
 		takeoff_once = 1;
-		Yaw_target = N100.Yaw;
-		camera_flag[0] = 0;
-		ANO_DT_SendString(1,"mod1_begin");
-	}
-	Set_High(postion_target_z);
-	mode_Hold_Yaw(Yaw_target);				//保持航向角稳定
+		MAP_init(Radar.Location_X*100,Radar.Location_Y*100);
 
-	if(camera_flag[0] && _time_ok(task_1))//起飞到150cm
+		ANO_DT_SendString(1,"mod1_begin");
+		Printf_uart2("map create\n");
+	}
+
+	if((int)(task_1.mission_times*1000) % 500 == 0)//每1s
+	{
+		switch(MAP_updata(1))
+		{
+			case 2:
+			{
+				Printf_uart2("(go)ALL OK\t");
+				break;
+			}
+			case 1:
+			{
+				Printf_uart2("GO OK\t");
+				break;
+			}
+			case 0:
+			{
+				Printf_uart2("go: ID:%d X:%d Y:%d\t",map_go->id,map_go->x,map_go->y);
+			}
+		}
+		// Printf_uart2("go: ID:%d X:%d Y:%d\n",map_go->id,map_go->x,map_go->y);
+
+		switch(MAP_updata(0))
+		{
+			case 2:
+			{
+				Printf_uart2("(work)ALL OK\n");
+				break;
+			}
+			case 1:
+			{
+				Printf_uart2("WORK OK\n");
+				break;
+			}
+			case 0:
+			{
+				Printf_uart2("work: ID:%d X:%d Y:%d\n",map_work->id,map_work->x,map_work->y);
+			}
+		}
+
+	}
+
+	if(_time_ok(task_1) && 0)//起飞到150cm
 	{
 		task_1.finish = 1;
 		takeoff_once = 0;
@@ -170,6 +209,27 @@ void mission_1_1(void)//起飞
 		Move_stop();
 		return;
 	}
+
+// 	if(takeoff_once == 0)
+// 	{
+// 		postion_target_z = Default_height;
+// 		takeoff_once = 1;
+// 		Yaw_target = N100.Yaw;
+// 		camera_flag[0] = 0;
+// 		ANO_DT_SendString(1,"mod1_begin");
+// 	}
+// 	Set_High(postion_target_z);
+// 	mode_Hold_Yaw(Yaw_target);				//保持航向角稳定
+
+// 	if(camera_flag[0] && _time_ok(task_1))//起飞到150cm
+// 	{
+// 		task_1.finish = 1;
+// 		takeoff_once = 0;
+// //		MY_Camera_print("OK");
+// 		ANO_DT_SendString(2,"FLAY OK!");
+// 		Move_stop();
+// 		return;
+// 	}
 }
 
 u8 PID1_flag = 0;
