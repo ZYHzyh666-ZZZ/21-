@@ -355,7 +355,13 @@ void User_task(void *pvParameters)
 		Work_time = Work_time + ((float)mission_period)/1000;
 		MY_work_time_update(((float)mission_period)/1000);
 		MY_System_transformation(((float)mission_period)/1000);
-		
+
+        if(Work_time > 20 && Work_time < 21)
+        {
+            GPIO_SetBits(Radar_GPIO_Work, Radar_Pin_Work);
+            ANO_DT_SendString(1,"Radar_begin");
+        }
+
         vTaskDelayUntil(&xLastWakeTime,mission_period);//¾ø¶Ô5ms
     }
 }

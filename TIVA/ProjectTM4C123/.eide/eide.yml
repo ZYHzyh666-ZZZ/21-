@@ -104,6 +104,8 @@ targets:
         - RTE/_Ano_LX
       libList: []
     excludeList: []
+    settings:
+      debugger: cortex-debug
     toolchain: AC5
     toolchainConfigMap:
       AC5:

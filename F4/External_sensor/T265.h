@@ -42,8 +42,6 @@ extern u8 T265_start;
 extern u8 T265_Start_Flag,T265_Direction;
 extern T265 MY_t265;
 
-extern u16 data_sum_last;
-extern u16 data_sum;
 extern u8 T265_data[30];                                   
 
 

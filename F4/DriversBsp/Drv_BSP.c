@@ -36,6 +36,8 @@ u8 All_Init()
 	Dvr_LAZER_Init();
 	//初始化电调输出功能 
 	DrvPwmOutInit();
+	//雷达初始化
+	Radar_init();
 	MyDelayMs(100);
 	
 	DrvUart1Init(500000);

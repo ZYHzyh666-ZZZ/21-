@@ -28,8 +28,8 @@ u8 T265_Start_Flag = 0;
 
 T265 MY_t265;
 
-u16 data_sum;
-u16 data_sum_last;
+static u16 data_sum;
+static u16 data_sum_last;
 
 void T265_check(void)
 {

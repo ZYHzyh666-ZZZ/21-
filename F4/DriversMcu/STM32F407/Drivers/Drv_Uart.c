@@ -5,15 +5,9 @@
  * 技术Q群 ：190169595
  * 描述    ：串口驱动
 **********************************************************************************/
-#include "Drv_Uart.h"
-#include "Ano_DT_LX.h"
-#include "Drv_AnoOf.h"
-#include "MY_Gstation.h"
-#include "T265.h"
-#include "MY_Camera.h"
-#include "Uart_tiva.h"
+#include "ALL_include.h"
 #include <stdarg.h>
-#include <stdlib.h>
+// #include <stdlib.h>
 #include <stdio.h>
 
 #include "delay.h"
@@ -27,15 +21,15 @@ void NoUse(char *format, ...){}
 串口2：地面站
 // 串口3：sbus
 串口4：接匿名光流
-串口5：匿名上位机
-串口6：无用
+串口5：凌霄
+串口6：雷达
 */
 #define U1GetOneByte	Tiva_Receive_Data
-#define U2GetOneByte	Camera_Receive_Data
+#define U2GetOneByte	NoUse
 // #define U3GetOneByte	Camera_Receive_Data
 #define U4GetOneByte	AnoOF_GetOneByte
 #define U5GetOneByte	ANO_DT_LX_Data_Receive_Prepare	
-#define U6GetOneByte	Camera_2_Receive_Data	
+#define U6GetOneByte	Radar_GetOneByte	
 
 //====uart1
 void DrvUart1Init(u32 br_num)
@@ -253,7 +247,7 @@ void drvU2DataCheck(void)
 {
 	while(U2RxInCnt!=U2RxoutCnt)
 	{
-		U2GetOneByte(U2RxDataTmp[U2RxoutCnt++]);
+		U2GetOneByte((char*)U2RxDataTmp[U2RxoutCnt++]);
 		if(U2RxoutCnt >= 100)
 			U2RxoutCnt = 0;
 	}

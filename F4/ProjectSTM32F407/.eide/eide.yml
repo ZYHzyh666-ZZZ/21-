@@ -128,6 +128,8 @@ virtualFolder:
       files:
         - path: ../External_sensor/T265.c
         - path: ../External_sensor/T265.h
+        - path: ../External_sensor/Radar.c
+        - path: ../External_sensor/Radar.h
       folders: []
 dependenceList: []
 outDir: build
