@@ -1,0 +1,22 @@
+#ifndef _MY_FUN_H_
+#define _MY_FUN_H_
+
+#include "ALL_include.h"
+
+typedef struct _position_st     _position_st;
+
+struct _position_st{
+    u8 id;
+    s16 x;
+    s16 y;
+    _position_st* next;
+    u8 turn;
+} ;
+
+extern _position_st* map_go;
+extern _position_st* map_work;
+
+void MAP_init(s16 x,s16 y);//A点坐标21号
+u8 MAP_updata(_position_st* dat);//map更新
+
+#endif

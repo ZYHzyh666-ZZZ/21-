@@ -123,6 +123,8 @@ virtualFolder:
         - path: ../User/User_math.c
         - path: ../User/User_math.h
         - path: ../User/ALL_include.h
+        - path: ../User/MY_Fun.c
+        - path: ../User/MY_Fun.h
       folders: []
     - name: External_sensor
       files:

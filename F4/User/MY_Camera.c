@@ -22,24 +22,24 @@ void Camera_Data(void) //处理接收的数据
 	{
 		case 0x0A:
 		{
-			width[0] = camera_data[1]*100 + camera_data[2]*10 + camera_data[3];
-			location[0] = camera_data[4]*100 + camera_data[5]*10 + camera_data[6];
-            width[0] = Width_0_baseline - width[0];
-            location[0] = Location_0_baseline - location[0];
+			// width[0] = camera_data[1]*100 + camera_data[2]*10 + camera_data[3];
+			// location[0] = camera_data[4]*100 + camera_data[5]*10 + camera_data[6];
+            // width[0] = Width_0_baseline - width[0];
+            // location[0] = Location_0_baseline - location[0];
 
-			rx_flag[0] = 1;
-            camera_flag[0] = 1;
+			// rx_flag[0] = 1;
+            // camera_flag[0] = 1;
 			break;
 		}
 		case 0x0B:
 		{
-			width[1] = camera_data[1]*100 + camera_data[2]*10 + camera_data[3];
-			location[1] = camera_data[4]*100 + camera_data[5]*10 + camera_data[6];
-            width[1] = Width_1_baseline - width[1];
-            location[1] = Location_1_baseline - location[1];
+			// width[1] = camera_data[1]*100 + camera_data[2]*10 + camera_data[3];
+			// location[1] = camera_data[4]*100 + camera_data[5]*10 + camera_data[6];
+            // width[1] = Width_1_baseline - width[1];
+            // location[1] = Location_1_baseline - location[1];
 
-			rx_flag[1] = 1;
-            camera_flag[1] = 1;
+			// rx_flag[1] = 1;
+            // camera_flag[1] = 1;
 			break;
 		}
 		case 0x0C:

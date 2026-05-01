@@ -121,8 +121,8 @@ void HMI_Data_Print(void)
     {
         hmi_print_state = 0;
         
-        if(camera_flag != 0)
-            MY_HMI_print("P1T8%d\xff\xff\xff",camera_flag);
+        // if(camera_flag != 0)
+        //     MY_HMI_print("P1T8%d\xff\xff\xff",camera_flag);
         if(MY_HMI.HMI_flash_position_WTS == 1)//存储位置标志位
         {
             for(u8 i=0;i < 4;i++)

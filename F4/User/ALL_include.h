@@ -4,6 +4,7 @@
 #include "Mcuconfig.h"
 #include "SysConfig.h"
 #include "Sys.h"
+#include "ALL_RTOS.h"
 
 #include "ANO_LX.h"
 #include "ANO_DT_LX.h" 
@@ -27,8 +28,6 @@
 #include "LX_FC_Fun.h"
 #include "LX_FC_State.h"
 
-#include "ALL_RTOS.h"
-
 #include "MY_Camera.h"
 #include "MY_control.h"
 #include "MY_fly_fun.h"
@@ -42,6 +41,7 @@
 #include "T265.h"
 #include "Radar.h"
 
+#include "MY_Fun.h"
 //---------------------------------------------------------------
 #define PI 3.1415926535f
 

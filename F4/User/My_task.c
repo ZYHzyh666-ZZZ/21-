@@ -174,7 +174,7 @@ void ANO_task(void *pvParameters)//
   */
 void Basic_task(void *pvParameters)
 {
-    MY_Lazer_1_ON(2);
+    MY_Lazer_1_ON(4);
 	while(1)
     {		
         KEY_updata();							//MY_key  
@@ -381,10 +381,10 @@ static float ANO_work[3] = {0};
 static u8 flag = 0, green_last = 0;
 void user_200Hz(TimerHandle_t xTimer)
 {
-    if(User_times_count++ == 800)//4000ms
+    if(User_times_count++ == 400)//4000ms
     {
         User_times_count = 0;
-        MY_Lazer_2_ON(2);
+        MY_Lazer_2_ON(4);
     }
     if(User_times_count % 10 == 0)//50ms
     {
