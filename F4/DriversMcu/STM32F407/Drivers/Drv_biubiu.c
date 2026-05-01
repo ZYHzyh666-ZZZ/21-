@@ -55,7 +55,7 @@ void Dvr_LAZER_Init(void)
   */
 void MY_Lazer_1_ON(u16 times)
 {
-	MY_lazer_1.lazer_times = 1000;
+	MY_lazer_1.lazer_set_count = times;
 	MY_lazer_1.lazer_cnt = 0;
 }
 
@@ -114,12 +114,12 @@ void MY_Lazer_2_ON(u16 times)
 void MY_Lazer_2_updata(u8 dT_ms)
 {
 	MY_lazer_2.lazer_cnt += dT_ms;
-	if(MY_lazer_2.lazer_cnt > MY_lazer_2.lazer_times)
-		MY_lazer_2.lazer_cnt = MY_lazer_2.lazer_times;
+	if(MY_lazer_2.lazer_cnt > MY_lazer_2.lazer_times * MY_lazer_2.lazer_set_count)
+		MY_lazer_2.lazer_cnt = MY_lazer_2.lazer_times * MY_lazer_2.lazer_set_count;
 
-	if(MY_lazer_2.lazer_cnt < MY_lazer_2.lazer_times/2)
+	if(MY_lazer_2.lazer_cnt % MY_lazer_2.lazer_times < MY_lazer_2.lazer_times/2 && MY_lazer_2.lazer_cnt % MY_lazer_2.lazer_times != 0)
 		LAZER_2_ON;
-	else if(MY_lazer_2.lazer_cnt < MY_lazer_2.lazer_times)
+	else if(MY_lazer_2.lazer_cnt % MY_lazer_2.lazer_times < MY_lazer_2.lazer_times)
 		LAZER_2_OFF;
 	else
 		LAZER_2_OFF;

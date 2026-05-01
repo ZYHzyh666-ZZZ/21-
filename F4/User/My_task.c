@@ -384,7 +384,7 @@ void user_200Hz(TimerHandle_t xTimer)
     if(User_times_count++ == 800)//4000ms
     {
         User_times_count = 0;
-        MY_Lazer_2_ON(1);
+        MY_Lazer_2_ON(2);
     }
     if(User_times_count % 10 == 0)//50ms
     {
