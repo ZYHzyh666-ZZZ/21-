@@ -356,12 +356,6 @@ void User_task(void *pvParameters)
 		MY_work_time_update(((float)mission_period)/1000);
 		MY_System_transformation(((float)mission_period)/1000);
 
-        if(Work_time > 20 && Work_time < 21)
-        {
-            GPIO_SetBits(Radar_GPIO_Work, Radar_Pin_Work);
-            ANO_DT_SendString(1,"Radar_begin");
-        }
-
         vTaskDelayUntil(&xLastWakeTime,mission_period);//绝对5ms
     }
 }
@@ -376,10 +370,19 @@ void User_task(void *pvParameters)
   * 更新日期：   2025-11-27
   */
 
-static s16 location_out = 0;
-static s16 width_out = 0;
+// static s16 location_out = 0;
+// static s16 width_out = 0;
+
+static float ANO_work[3] = {0};
+
+static u8 flag = 0, green_last = 0;
 void user_200Hz(TimerHandle_t xTimer)
 {
+    if(User_times_count < 100)
+        LAZER_1_ON;
+    else
+        LAZER_1_OFF;
+
     if(User_times_count++ == 200)//1000ms
     {
         User_times_count = 0;
@@ -392,14 +395,35 @@ void user_200Hz(TimerHandle_t xTimer)
         // Printf_uart1("Uart1\n");
         // Printf_uart2("Uart2\n");
         // Printf_uart4("Uart4\n");
-        // Printf_uart5("Uart5\n");
         // Printf_uart6("Uart6\n");
 
         // HMI_Data_Print();
     }
+            // Printf_uart2("led.brightness[1]: %d\n", led.brightness[1]);
+    if(ANO_work[2] > 0.09f && flag == 0)
+    {
+        GPIO_SetBits(Radar_GPIO_Work, Radar_Pin_Work);
+        ANO_DT_SendString(1,"Radar_open");
+        // Printf_uart2("Radar_open\n");
+        flag = 1;
+    }
+    if(flag == 0)
+    {
+        if(led.brightness[1] > 0 && green_last == 0)//绿灯由灭到亮，记录工作时间
+        {
+            ANO_work[0] = Work_time;
+        }
+        else if(led.brightness[1] == 0 && green_last > 0)//
+        {
+            ANO_work[1] = Work_time;
+            ANO_work[2] = ANO_work[1] - ANO_work[0];
+        }
+        green_last = led.brightness[1];
+    }
 
-    location_out = MY_fly.C_system.z + PID1_updata(location[0]);
-    width_out = PID2_updata(width[0]);
-    ANO_DT_Send_MY_DATA(0xF8,3,location_out,width_out,(int)(abs(Angle_calculation(90.0,MY_fly.body.yaw))));
+
+    // location_out = MY_fly.C_system.z + PID1_updata(location[0]);
+    // width_out = PID2_updata(width[0]);
+    // ANO_DT_Send_MY_DATA(0xF8,3,location_out,width_out,(int)(abs(Angle_calculation(90.0,MY_fly.body.yaw))));
 }
 

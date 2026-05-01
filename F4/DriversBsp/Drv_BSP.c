@@ -5,23 +5,7 @@
  * 技术Q群 ：190169595
  * 描述    ：飞控初始化
 **********************************************************************************/
-#include "Drv_BSP.h"
-#include "Drv_PwmOut.h"
-#include "Drv_led.h"
-#include "Drv_adc.h"
-#include "Drv_RcIn.h"
-#include "Drv_Timer.h"
-#include "ANO_DT_LX.h"
-#include "Drv_UbloxGPS.h"
-#include "Drv_Uart.h"
-#include "Drv_Timer.h"
-#include "Drv_key.h"
-#include "MY_PID.h"
-#include "Drv_beep.h"
-#include "MY_Gstation.h"
-#include "Drv_biubiu.h"
-#include "MY_fly_state.h"
-#include "Drv_I2C.h"
+#include "ALL_include.h"
 
 u8 All_Init()
 {
@@ -42,7 +26,7 @@ u8 All_Init()
 	
 	DrvUart1Init(500000);
 	//串口2初始化，函数参数为波特率
-	DrvUart2Init(115200);
+	DrvUart2Init(500000);
 	//串口3初始化(sbus)
 	// DrvUart3Init(115200);
 	//串口4
@@ -75,8 +59,7 @@ u8 All_Init()
 	HMI_other_init();
 
 	//初始化完成，返回1
-	// MY_BEEP_ON(50);
-	LAZER_1_ON;
+	// LAZER_1_ON;
 	LAZER_2_ON;
 	return (1);
 }
