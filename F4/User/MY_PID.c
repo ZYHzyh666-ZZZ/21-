@@ -3,8 +3,8 @@
 _PID_parameter	PID_HIGH;
 _PID_parameter	PID_YAW;
 
-_PID_parameter  PID_1;//高度PID
-_PID_parameter  PID_2;
+_PID_parameter  PID_1;    //X
+_PID_parameter  PID_2;    //Y
 _PID_parameter  PID_3;
 
 
@@ -169,8 +169,8 @@ void MY_PID_Init(void)
     _PID_Init(&PID_YAW, 0.008f, 0.0f, 0.001f, 22.0f, -22.0f);
 	
   /*PID参数初始化*/
-    _PID_Init(&PID_1, 0.1f, 0.0f, 0.01f, 20.0f, -20.0f);      //高度环
-    _PID_Init(&PID_2, 0.9f, 0.0f, 0.01f, 10.0f, -10.0f);      //距离环
+    _PID_Init(&PID_1, 0.5f, 0.0f, 0.01f, 15.0f, -15.0f);      //X环
+    _PID_Init(&PID_2, 0.5f, 0.0f, 0.01f, 15.0f, -15.0f);      //Y环
     _PID_Init(&PID_3, 0.06f, 0.0f, 0.001f, 15.0f, -15.0f);    //旋转环
 }
 
@@ -251,10 +251,10 @@ int PID_calculate_user_high(float exp)//高度PID计算
 int PID1_updata(float exp)
 {
   float e_exp = 0;
-  if(exp > -7 && exp < 7)
+  if(exp > -2 && exp < 2)
     e_exp = 0;
   else
-    e_exp = exp * 1.7f;
+    e_exp = exp;
 
   return _PID_Traditional_computing(PID_1, e_exp);//增量式PID
 }
@@ -271,13 +271,10 @@ int PID1_updata(float exp)
 int PID2_updata(float exp)
 {
   float e_exp = 0;
-  if(exp > -2 && exp < 0)
+  if(exp > -2 && exp < 2)
     e_exp = 0;
   else
     e_exp = exp;
-
-  if(PID2_flag == 1)
-    e_exp = e_exp * 0.4f;
 
   return _PID_Traditional_computing(PID_2, e_exp);//传统式PID
 }

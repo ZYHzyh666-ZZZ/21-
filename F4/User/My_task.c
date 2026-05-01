@@ -396,8 +396,8 @@ void user_200Hz(TimerHandle_t xTimer)
         // Printf_uart2("Uart2\n");
         // Printf_uart4("Uart4\n");
         // Printf_uart6("Uart6\n");
+        Printf_uart2("%lf/%lf  %d/%d %d/%d\n",Radar.Location_X,Radar.Location_Y,map_go->x,map_go->y,velocity_target_x,velocity_target_y);
 
-        // HMI_Data_Print();
     }
             // Printf_uart2("led.brightness[1]: %d\n", led.brightness[1]);
     if(ANO_work[2] > 0.09f && flag == 0)
@@ -420,10 +420,5 @@ void user_200Hz(TimerHandle_t xTimer)
         }
         green_last = led.brightness[1];
     }
-
-
-    // location_out = MY_fly.C_system.z + PID1_updata(location[0]);
-    // width_out = PID2_updata(width[0]);
-    // ANO_DT_Send_MY_DATA(0xF8,3,location_out,width_out,(int)(abs(Angle_calculation(90.0,MY_fly.body.yaw))));
 }
 

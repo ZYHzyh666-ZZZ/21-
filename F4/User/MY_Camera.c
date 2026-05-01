@@ -49,29 +49,29 @@ void Camera_Data(void) //处理接收的数据
 		}
 	}
 	
-	if(rx_flag[0])
-	{
-		rx_flag[0] = 0;
-		ANO_DT_Send_MY_DATA(0xF6,2,width[0],location[0]);
+	// if(rx_flag[0])
+	// {
+	// 	rx_flag[0] = 0;
+	// 	ANO_DT_Send_MY_DATA(0xF6,2,width[0],location[0]);
 
-	}
-	if(rx_flag[1])
-	{
-		rx_flag[1] = 0;
-		ANO_DT_Send_MY_DATA(0xF7,2,width[1],location[1]);
-	}
+	// }
+	// if(rx_flag[1])
+	// {
+	// 	rx_flag[1] = 0;
+	// 	ANO_DT_Send_MY_DATA(0xF7,2,width[1],location[1]);
+	// }
 
-    if(PID1_flag)
-    {
-        postion_target_z = (s16)MY_fly.C_system.z + PID1_updata(location[0]);
-        velocity_target_x = PID2_updata(width[0]);
-    }
-    if(PID2_flag)
-    {
-        // postion_target_z = MY_fly.C_system.z + PID1_updata(location[0]);
-        velocity_target_y = PID3_updata(location[1]);
-        velocity_target_x = PID2_updata(width[1]);
-    }
+    // if(PID1_flag)
+    // {
+    //     postion_target_z = (s16)MY_fly.C_system.z + PID1_updata(location[0]);
+    //     velocity_target_x = PID2_updata(width[0]);
+    // }
+    // if(PID2_flag)
+    // {
+    //     // postion_target_z = MY_fly.C_system.z + PID1_updata(location[0]);
+    //     velocity_target_y = PID3_updata(location[1]);
+    //     velocity_target_x = PID2_updata(width[1]);
+    // }
 	
 }
 

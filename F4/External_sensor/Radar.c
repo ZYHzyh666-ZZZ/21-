@@ -42,9 +42,9 @@ void Radar_Updata(void)
             Radar.Location_Y = Radar_datadel(buf[4]) * (buf[5] << 8 | buf[6]);
             Radar.Location_Z = Radar_datadel(buf[7]) * (buf[8] << 8 | buf[9]);
 
-            Radar.Location_X /= 1000.0f;
-            Radar.Location_Y /= 1000.0f;
-            Radar.Location_Z /= 1000.0f;
+            Radar.Location_X /= 10.0f;
+            Radar.Location_Y /= 10.0f;
+            Radar.Location_Z /= 10.0f;
 
             Radar.Location_X *= -1;
             Radar.Location_Y *= -1;
@@ -70,19 +70,17 @@ void Radar_Updata(void)
 
     if(buf[0] == 0x0A)
     {
-		ANO_DT_Send_MY_DATA(0xF6,6, (int)(Radar.Location_X*100),
-                                    (int)(Radar.Location_Y*100),
-                                    (int)(Radar.Location_Z*100),
-                                    (int)(Radar.Velocity_X),
-                                    (int)(Radar.Velocity_Y),
-                                    (int)(Radar.Velocity_Z)
+		ANO_DT_Send_MY_DATA(0xF7,2, (int)(Radar.Location_X),
+                                    (int)(Radar.Location_Y)
                             );
+        
+        fly_velocity_updata();
         // Printf_uart2("%f/%f/%f\n",Radar.Location_X*100,Radar.Location_Y*100,Radar.Location_Z*100);
 
     }
     else if(buf[0] == 0x0B)
     {
-        ANO_DT_Send_MY_DATA(0xF7,3,(int)(Radar.Velocity_X),(int)(Radar.Velocity_Y),(int)(Radar.Velocity_Z));
+        // ANO_DT_Send_MY_DATA(0xF7,3,(int)(Radar.Velocity_X),(int)(Radar.Velocity_Y),(int)(Radar.Velocity_Z));
     }
 }
 

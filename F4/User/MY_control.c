@@ -8,12 +8,12 @@ My_mission_task task_mission_1[]=
     {mission_1_1,2.0f},
     {mission_1_2,3.0f},
     {mission_1_3,3.0f},
-	{mission_1_4,1.0f},
-	{mission_1_5,1.0f},
-	{mission_1_6,5.0f},
-	{mission_1_7,2.0f},
-	{mission_1_8,10.0f},
-	{mission_1_9,2.0f},//3
+	// {mission_1_4,1.0f},
+	// {mission_1_5,1.0f},
+	// {mission_1_6,5.0f},
+	// {mission_1_7,2.0f},
+	// {mission_1_8,10.0f},
+	// {mission_1_9,2.0f},//3
 	// {mission_1_10,2.0f},//2
 	// {mission_1_11,2.0f},//1
 	// {mission_1_12,2.0f},//降落点
@@ -150,57 +150,63 @@ void create_task_2(void)//创建任务
 
 void mission_1_1(void)//起飞
 {
+
+	// if((int)(task_1.mission_times*1000) % 500 == 0)//每1s
+	// {
+	// 	switch(MAP_updata(1))
+	// 	{
+	// 		case 2:
+	// 		{
+	// 			Printf_uart2("(go)ALL OK\t");
+	// 			break;
+	// 		}
+	// 		case 1:
+	// 		{
+	// 			Printf_uart2("GO OK\t");
+	// 			break;
+	// 		}
+	// 		case 0:
+	// 		{
+	// 			Printf_uart2("go: ID:%d X:%d Y:%d\t",map_go->id,map_go->x,map_go->y);
+	// 		}
+	// 	}
+	// 	// Printf_uart2("go: ID:%d X:%d Y:%d\n",map_go->id,map_go->x,map_go->y);
+
+	// 	switch(MAP_updata(0))
+	// 	{
+	// 		case 2:
+	// 		{
+	// 			Printf_uart2("(work)ALL OK\n");
+	// 			break;
+	// 		}
+	// 		case 1:
+	// 		{
+	// 			Printf_uart2("WORK OK\n");
+	// 			break;
+	// 		}
+	// 		case 0:
+	// 		{
+	// 			Printf_uart2("work: ID:%d X:%d Y:%d\n",map_work->id,map_work->x,map_work->y);
+	// 		}
+	// 	}
+
+	// }
+
 	if(takeoff_once == 0)
 	{
+		postion_target_z = Default_height;
 		takeoff_once = 1;
-		MAP_init(Radar.Location_X*100,Radar.Location_Y*100);
+		Yaw_target = N100.Yaw;
+		MAP_init(Radar.Location_X,Radar.Location_Y);
 
 		ANO_DT_SendString(1,"mod1_begin");
-		Printf_uart2("map create\n");
+		ANO_DT_SendString(2,"map create");	
 	}
+	Set_High(postion_target_z);
+	mode_Hold_Yaw(Yaw_target);				//保持航向角稳定
+	// Printf_uart2("%d\n",ano_of.of_alt_cm);
 
-	if((int)(task_1.mission_times*1000) % 500 == 0)//每1s
-	{
-		switch(MAP_updata(1))
-		{
-			case 2:
-			{
-				Printf_uart2("(go)ALL OK\t");
-				break;
-			}
-			case 1:
-			{
-				Printf_uart2("GO OK\t");
-				break;
-			}
-			case 0:
-			{
-				Printf_uart2("go: ID:%d X:%d Y:%d\t",map_go->id,map_go->x,map_go->y);
-			}
-		}
-		// Printf_uart2("go: ID:%d X:%d Y:%d\n",map_go->id,map_go->x,map_go->y);
-
-		switch(MAP_updata(0))
-		{
-			case 2:
-			{
-				Printf_uart2("(work)ALL OK\n");
-				break;
-			}
-			case 1:
-			{
-				Printf_uart2("WORK OK\n");
-				break;
-			}
-			case 0:
-			{
-				Printf_uart2("work: ID:%d X:%d Y:%d\n",map_work->id,map_work->x,map_work->y);
-			}
-		}
-
-	}
-
-	if(_time_ok(task_1) && 0)//起飞到150cm
+	if(ano_of.of_alt_cm > Default_height - 2 && _time_ok(task_1))//起飞到150cm
 	{
 		task_1.finish = 1;
 		takeoff_once = 0;
@@ -209,78 +215,52 @@ void mission_1_1(void)//起飞
 		Move_stop();
 		return;
 	}
-
-// 	if(takeoff_once == 0)
-// 	{
-// 		postion_target_z = Default_height;
-// 		takeoff_once = 1;
-// 		Yaw_target = N100.Yaw;
-// 		camera_flag[0] = 0;
-// 		ANO_DT_SendString(1,"mod1_begin");
-// 	}
-// 	Set_High(postion_target_z);
-// 	mode_Hold_Yaw(Yaw_target);				//保持航向角稳定
-
-// 	if(camera_flag[0] && _time_ok(task_1))//起飞到150cm
-// 	{
-// 		task_1.finish = 1;
-// 		takeoff_once = 0;
-// //		MY_Camera_print("OK");
-// 		ANO_DT_SendString(2,"FLAY OK!");
-// 		Move_stop();
-// 		return;
-// 	}
 }
-
-u8 PID1_flag = 0;
-u8 PID2_flag = 0;
 
 void mission_1_2(void)//定目标
 {
 	if(takeoff_once == 0)
 	{
-		// postion_target_z = Default_height;
-		PID1_flag = 1;
+		postion_target_z = Default_height;
 		takeoff_once = 1;
 	}
-
 	// postion_target_z =  MY_fly.C_system.z + PID1_updata(location[0]);
 
 	Set_High(postion_target_z);
-	Program_Ctrl_User_Set_HXYcmps(velocity_target_x,0);
 	mode_Hold_Yaw(Yaw_target);				//保持航向角稳定
+	Program_Ctrl_User_Set_HXYcmps(velocity_target_x,velocity_target_y);
 
-	if(_time_ok(task_1) && abs(location[0]) < 7 && abs(width[0]) < 2)
+	if(abs(Radar.Location_X - map_go->x) < 5 && abs(Radar.Location_Y - map_go->y) < 5)
 	{
-		task_1.finish = 1;
-		takeoff_once = 0;
-		ANO_DT_SendString(2,"find OK!");
-		return;
+		MY_BEEP_ON(300);
+		if(MAP_updata(1) && _time_ok(task_1))
+		{
+			task_1.finish = 1;
+			takeoff_once = 0;
+			ANO_DT_SendString(2,"turn OK!");
+			return;
+		}
 	}
 }
 
 void mission_1_3(void)//巡线
 {
-	if(takeoff_once == 0)
+	if(takeoff_once == 0)//
 	{
-		// postion_target_z = Default_height;
-		camera_flag[1] = 0;
+		postion_target_z = 0;
+		MY_HMI.TARGET_position.Z = postion_target_z;
+		begin_land = 1;		
 		takeoff_once = 1;
-		
+		Move_stop();
 	}
-	Set_High(postion_target_z);
-	Program_Ctrl_User_Set_HXYcmps(velocity_target_x,-18);
-	mode_Hold_Yaw(Yaw_target);				//保持航向角稳定
 
-	if(task_1.mission_times < 2.0f)//巡线3s内
-		camera_flag[1] = 0;
-	if(_time_ok(task_1) && camera_flag[1])
+	Set_High(postion_target_z);
+	if(ano_of.of_alt_cm < 25 && _time_ok(task_1))
 	{
 		task_1.finish = 1;
-		PID1_flag = 0;
-		Move_stop();
 		takeoff_once = 0;
-		ANO_DT_SendString(2,"go OK!");
+		FC_Lock();
+		ANO_DT_SendString(2,"land_OK!");
 		return;
 	}
 }
@@ -290,7 +270,6 @@ void mission_1_4(void)//旋转
 	if(takeoff_once == 0)
 	{
 		postion_target_z = 145;
-		PID2_flag = 1;
 		takeoff_once = 1;
 	}
 	// postion_target_z =  MY_fly.C_system.z + PID1_updata(location[0]);
@@ -306,7 +285,6 @@ void mission_1_4(void)//旋转
 	if(_time_ok(task_1) && abs(Angle_calculation(Yaw_target/100.f,MY_fly.body.yaw)) > 175)
 	{
 		task_1.finish = 1;
-		PID2_flag = 0;
 		takeoff_once = 0;
 		ANO_DT_SendString(2,"zhuan OK!");
 		return;
@@ -355,7 +333,6 @@ void mission_1_6(void)//巡线
 	{
 		// postion_target_z = Default_height;
 		camera_flag[1] = 0;
-		PID1_flag = 1;
 
 		width[0] = 0;
 		location[0] = 0;
@@ -372,7 +349,6 @@ void mission_1_6(void)//巡线
 	if(_time_ok(task_1) && camera_flag[1])
 	{
 		task_1.finish = 1;
-		PID1_flag = 0;
 		takeoff_once = 0;
 		Move_stop();
 		ANO_DT_SendString(2,"find OK!");
@@ -385,7 +361,6 @@ void mission_1_7(void)//绕另一根杆
 	if(takeoff_once == 0)
 	{
 		postion_target_z = 145;
-		PID2_flag = 1;
 		takeoff_once = 1;
 	}
 	// postion_target_z =  MY_fly.C_system.z + PID1_updata(location[0]);
@@ -401,7 +376,6 @@ void mission_1_7(void)//绕另一根杆
 	if(_time_ok(task_1) && abs(Angle_calculation(Yaw_target/100.f,MY_fly.body.yaw)) > 177)
 	{
 		task_1.finish = 1;
-		PID2_flag = 0;
 		takeoff_once = 0;
 		ANO_DT_SendString(2,"zhuan OK!");
 		return;

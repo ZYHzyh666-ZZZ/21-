@@ -10,9 +10,9 @@
 
 typedef struct
 {
-    double Location_X;		//雷达位置X数据 m
-    double Location_Y;		//雷达位置Y数据 m
-    double Location_Z;		//雷达位置Z数据 m
+    double Location_X;		//雷达位置X数据 cm
+    double Location_Y;		//雷达位置Y数据 cm
+    double Location_Z;		//雷达位置Z数据 cm
 
     double Velocity_X;		//雷达速度X数据 cm/s
     double Velocity_Y;		//雷达速度Y数据 cm/s

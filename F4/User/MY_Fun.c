@@ -157,3 +157,11 @@ u8 MAP_updata(u8 dat)//map更新
     }
     return 0;
 }
+
+void fly_velocity_updata(void)
+{
+    velocity_target_x = PID1_updata(map_go->x - (int)Radar.Location_X);
+    velocity_target_y = PID2_updata(map_go->y - (int)Radar.Location_Y);
+
+    ANO_DT_Send_MY_DATA(0xF6,4,velocity_target_x,velocity_target_y,map_go->x - (int)Radar.Location_X,map_go->y - (int)Radar.Location_Y);
+}
