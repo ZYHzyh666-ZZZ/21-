@@ -60,7 +60,7 @@ u8 All_Init()
 
 	//初始化完成，返回1
 	// LAZER_1_ON;
-	LAZER_2_ON;
+	// LAZER_2_ON;
 	return (1);
 }
 

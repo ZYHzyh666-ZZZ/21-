@@ -10,13 +10,13 @@
 
 typedef struct
 {
-    s16 Location_X;		//雷达位置X数据
-    s16 Location_Y;		//雷达位置Y数据
-    s16 Location_Z;		//雷达位置Z数据
+    double Location_X;		//雷达位置X数据 m
+    double Location_Y;		//雷达位置Y数据 m
+    double Location_Z;		//雷达位置Z数据 m
 
-    s16 Velocity_X;		//雷达速度X数据
-    s16 Velocity_Y;		//雷达速度Y数据
-    s16 Velocity_Z;		//雷达速度Z数据
+    double Velocity_X;		//雷达速度X数据 cm/s
+    double Velocity_Y;		//雷达速度Y数据 cm/s
+    double Velocity_Z;		//雷达速度Z数据 cm/s
 
     double YAW;         //雷达航向角数据
 

@@ -2,6 +2,8 @@
 
 Radar_struct Radar;
 
+#define Radar_datadel(X) (X==0?1:-1)
+
 static u8 state = 0, data_count = 0, data_sum = 0, data_len = 0;
 static u8 buf[100] = {0};
 
@@ -34,12 +36,26 @@ void Radar_Updata(void)
 {
     switch(buf[0])
     {
-        case 0x01://位置数据
+        case 0x0A://雷达数据
         {
+            Radar.Location_X = Radar_datadel(buf[1]) * (buf[2] << 8 | buf[3]);
+            Radar.Location_Y = Radar_datadel(buf[4]) * (buf[5] << 8 | buf[6]);
+            Radar.Location_Z = Radar_datadel(buf[7]) * (buf[8] << 8 | buf[9]);
 
+            Radar.Location_X /= 1000.0f;
+            Radar.Location_Y /= 1000.0f;
+            Radar.Location_Z /= 1000.0f;
+
+            Radar.Velocity_X = Radar_datadel(buf[10]) * (buf[11] << 8 | buf[12]);
+            Radar.Velocity_Y = Radar_datadel(buf[13]) * (buf[14] << 8 | buf[15]);
+            Radar.Velocity_Z = Radar_datadel(buf[16]) * (buf[17] << 8 | buf[18]);
+
+            Radar.Velocity_X /= 10.0f;
+            Radar.Velocity_Y /= 10.0f;
+            Radar.Velocity_Z /= 10.0f;
             break;
         }
-        case 0x02://速度数据
+        case 0x0B://IMU速度数据
         {
 
             break;
@@ -48,13 +64,20 @@ void Radar_Updata(void)
             break;
     }
 
-    if(buf[0] == 0x01)
+    if(buf[0] == 0x0A)
     {
-		ANO_DT_Send_MY_DATA(0xF6,2,Radar.Location_X,Radar.Location_Y,Radar.Location_Z);
+		ANO_DT_Send_MY_DATA(0xF6,6, (int)(Radar.Location_X*100),
+                                    (int)(Radar.Location_Y*100),
+                                    (int)(Radar.Location_Z*100),
+                                    (int)(Radar.Velocity_X),
+                                    (int)(Radar.Velocity_Y),
+                                    (int)(Radar.Velocity_Z)
+                            );
+
     }
-    else if(buf[0] == 0x02)
+    else if(buf[0] == 0x0B)
     {
-        ANO_DT_Send_MY_DATA(0xF7,2,Radar.Velocity_X,Radar.Velocity_Y,(int)(Radar.YAW*100));
+        ANO_DT_Send_MY_DATA(0xF7,3,(int)(Radar.Velocity_X),(int)(Radar.Velocity_Y),(int)(Radar.Velocity_Z));
     }
 }
 
