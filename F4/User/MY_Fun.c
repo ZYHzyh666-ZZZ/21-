@@ -6,7 +6,7 @@
 
 /*
 21   20  19  18  14  10  8   4   3   7   9   13  17  16  12  6   2   1   5   11  15  22  23  24  25  26  27  28
-0    0   0   1   0   0   0   1   1   0   0   0   1   1   0   0   1   1   0   0   0   1   0   0   0   0   0   0
+0    0   0   1   0   0   0   1   1   0   0   0   1   1   0   0   1   1   0   0   0   1   0   0   0   0   0   1
 */
 
 _position_st map[] = 
@@ -39,7 +39,7 @@ _position_st map[] =
                     {25,0,0,&map[26],0},         //25
                     {26,0,0,&map[27],0},         //26
                     {27,0,0,&map[28],0},         //27
-                    {28,0,0,NULL,0},             //28
+                    {28,0,0,NULL,1},             //28
 };
 
 _position_st* map_go = __map_start;
@@ -146,8 +146,14 @@ u8 MAP_updata(u8 dat)//map更新
 
     if(dat == 1)
     {
-        map_go = map_go->next;
-        while((map_go->turn == 0) && (map_go->next != NULL))
+        while((map_go->next != NULL) && (map_go->next->turn == 0))
+        {
+            map_go = map_go->next;
+            Printf_uart2("IDID:%d\n",map_go->id);
+        }
+        if(map_go->next == NULL)
+            return 1;
+        else
             map_go = map_go->next;
     }
     else
@@ -163,5 +169,5 @@ void fly_velocity_updata(void)
     velocity_target_x = PID1_updata(map_go->x - (int)Radar.Location_X);
     velocity_target_y = PID2_updata(map_go->y - (int)Radar.Location_Y);
 
-    ANO_DT_Send_MY_DATA(0xF6,4,velocity_target_x,velocity_target_y,map_go->x - (int)Radar.Location_X,map_go->y - (int)Radar.Location_Y);
+    ANO_DT_Send_MY_DATA(0xF6,4,velocity_target_x,velocity_target_y,map_go->x,map_go->y);
 }

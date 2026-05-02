@@ -170,6 +170,7 @@ void mission_1_1(void)//起飞
 	// 			Printf_uart2("go: ID:%d X:%d Y:%d\t",map_go->id,map_go->x,map_go->y);
 	// 		}
 	// 	}
+	// }
 	// 	// Printf_uart2("go: ID:%d X:%d Y:%d\n",map_go->id,map_go->x,map_go->y);
 
 	// 	switch(MAP_updata(0))
@@ -204,9 +205,8 @@ void mission_1_1(void)//起飞
 	}
 	Set_High(postion_target_z);
 	mode_Hold_Yaw(Yaw_target);				//保持航向角稳定
-	// Printf_uart2("%d\n",ano_of.of_alt_cm);
 
-	if(ano_of.of_alt_cm > Default_height - 2 && _time_ok(task_1))//起飞到150cm
+	if(_time_ok(task_1) && ano_of.of_alt_cm > Default_height - 2)//起飞到150cm
 	{
 		task_1.finish = 1;
 		takeoff_once = 0;
@@ -216,6 +216,8 @@ void mission_1_1(void)//起飞
 		return;
 	}
 }
+
+static int state = 0;
 
 void mission_1_2(void)//定目标
 {
@@ -230,16 +232,23 @@ void mission_1_2(void)//定目标
 	mode_Hold_Yaw(Yaw_target);				//保持航向角稳定
 	Program_Ctrl_User_Set_HXYcmps(velocity_target_x,velocity_target_y);
 
-	if(abs(Radar.Location_X - map_go->x) < 5 && abs(Radar.Location_Y - map_go->y) < 5)
+	// if((ABS((int)Radar.Location_X - map_work->x) < 20) && (ABS((int)Radar.Location_Y - map_work->y) < 20))
+	// {
+    //     MY_Lazer_2_ON(1);
+	// 	state = MAP_updata(0);
+	// }
+
+	if((ABS((int)Radar.Location_X - map_go->x) < 15) && (ABS((int)Radar.Location_Y - map_go->y) < 15))
 	{
 		MY_BEEP_ON(300);
-		if(MAP_updata(1) && _time_ok(task_1))
-		{
-			task_1.finish = 1;
-			takeoff_once = 0;
-			ANO_DT_SendString(2,"turn OK!");
-			return;
-		}
+		state = MAP_updata(1);
+	}
+	if(state == 1 && _time_ok(task_1))
+	{
+		task_1.finish = 1;
+		takeoff_once = 0;
+		ANO_DT_SendString(2,"turn OK!");
+		return;
 	}
 }
 

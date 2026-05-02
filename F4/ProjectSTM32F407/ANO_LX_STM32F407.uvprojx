@@ -879,6 +879,16 @@
               <FileType>5</FileType>
               <FilePath>..\User\ALL_include.h</FilePath>
             </File>
+            <File>
+              <FileName>MY_Fun.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\User\MY_Fun.c</FilePath>
+            </File>
+            <File>
+              <FileName>MY_Fun.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\User\MY_Fun.h</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
@@ -893,6 +903,16 @@
               <FileName>T265.h</FileName>
               <FileType>5</FileType>
               <FilePath>..\External_sensor\T265.h</FilePath>
+            </File>
+            <File>
+              <FileName>Radar.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\External_sensor\Radar.c</FilePath>
+            </File>
+            <File>
+              <FileName>Radar.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\External_sensor\Radar.h</FilePath>
             </File>
           </Files>
         </Group>

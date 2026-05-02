@@ -185,8 +185,8 @@ void Basic_task(void *pvParameters)
 
 		Tiva_postion_print((s16)(MY_fly.C_system.x),(s16)(MY_fly.C_system.y),(s16)ano_of.of_alt_cm); 
         // ANO_DT_Send_MY_DATA(0xF1,2,(s16)(MY_fly.C_system.Velocity_X),(s16)(MY_fly.C_system.Velocity_Y));
-        ANO_DT_Send_MY_DATA(0xF5,4,(s16)(MY_fly.work.work_time),(s16)(MY_fly.C_system.x),(s16)(MY_fly.C_system.y),
-                            (s16)(MY_fly.C_system.z));
+//        ANO_DT_Send_MY_DATA(0xF5,4,(s16)(MY_fly.work.work_time),(s16)(MY_fly.C_system.x),(s16)(MY_fly.C_system.y),
+//                            (s16)(MY_fly.C_system.z));
         vTaskDelay(5);
     }
 }
@@ -205,6 +205,7 @@ void Systeam_task(void *pvParameters)
     while(1)
     {
 
+        vTaskDelay(5);
     }
 }
 
@@ -381,11 +382,12 @@ static float ANO_work[3] = {0};
 static u8 flag = 0, green_last = 0;
 void user_200Hz(TimerHandle_t xTimer)
 {
-    if(User_times_count++ == 200)//4000ms
+    if(User_times_count++ == 200)//1000ms
     {
         User_times_count = 0;
+        // MAP_updata(1);
 
-        MY_Lazer_2_ON(2);
+        // MY_Lazer_2_ON(2);
     }
     if(User_times_count % 10 == 0)//50ms
     {
@@ -396,10 +398,12 @@ void user_200Hz(TimerHandle_t xTimer)
         // Printf_uart2("Uart2\n");
         // Printf_uart4("Uart4\n");
         // Printf_uart6("Uart6\n");
-        Printf_uart2("%lf/%lf  %d/%d %d/%d\n",Radar.Location_X,Radar.Location_Y,map_go->x,map_go->y,velocity_target_x,velocity_target_y);
+        // MAP_updata(1);
+        Printf_uart2("%lf/%lf  %d/%d %d/%d  %d\n",Radar.Location_X,Radar.Location_Y,map_go->x,map_go->y,velocity_target_x,velocity_target_y,map_go->id);
+
 
     }
-            // Printf_uart2("led.brightness[1]: %d\n", led.brightness[1]);
+
     if(ANO_work[2] > 0.09f && flag == 0)
     {
         GPIO_SetBits(Radar_GPIO_Work, Radar_Pin_Work);

@@ -214,8 +214,12 @@ void MY_System_transformation(float time_interval)
     MY_fly.C_system.Velocity_Y = -MY_fly.body.Velocity_x * sin_yaw + MY_fly.body.Velocity_y * cos_yaw;
     MY_fly.C_system.Velocity_Z = MY_fly.body.Velocity_z;  //不可靠
 
-    MY_fly.C_system.x += MY_fly.C_system.Velocity_X * time_interval;
-    MY_fly.C_system.y += MY_fly.C_system.Velocity_Y * time_interval;
+    // MY_fly.C_system.x += MY_fly.C_system.Velocity_X * time_interval;
+    // MY_fly.C_system.y += MY_fly.C_system.Velocity_Y * time_interval;
+    // MY_fly.C_system.z = MY_fly.body.location_z;             //直接测距
+	
+    MY_fly.C_system.x = Radar.Location_X;
+    MY_fly.C_system.y = Radar.Location_Y;
     MY_fly.C_system.z = MY_fly.body.location_z;             //直接测距
 
     MY_fly.C_system.yaw_difference = change_angle_range(MY_fly.body.yaw - 90.0f);
