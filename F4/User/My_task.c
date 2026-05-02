@@ -389,7 +389,7 @@ void user_200Hz(TimerHandle_t xTimer)
 
         // MY_Lazer_2_ON(2);
     }
-    if(User_times_count % 10 == 0)//50ms
+    if(User_times_count % 20 == 0)//50ms
     {
 //        ANO_DT_Send_MY_DATA_1();
 //        ANO_DT_Send_MY_DATA_3();
@@ -399,7 +399,7 @@ void user_200Hz(TimerHandle_t xTimer)
         // Printf_uart4("Uart4\n");
         // Printf_uart6("Uart6\n");
         // MAP_updata(1);
-        Printf_uart2("%lf/%lf  %d/%d %d/%d  %d\n",Radar.Location_X,Radar.Location_Y,map_go->x,map_go->y,velocity_target_x,velocity_target_y,map_go->id);
+        Printf_uart2("%lf/%lf  %d/%d  %d/%d\n",Radar.Location_X,Radar.Location_Y,map_go->x,map_go->y,map_work->id,map_go->id);
 
 
     }

@@ -76,7 +76,7 @@ void MAP_init(s16 x,s16 y)//A点坐标21号
     map[9].x = x - 4*i;
     map[9].y = y + 2*i;
 
-    map[10].x = x - 4*i;
+    map[10].x = x - 3*i;
     map[10].y = y + 2*i;
 
     map[11].x = x - 6*i;
@@ -149,14 +149,13 @@ u8 MAP_updata(u8 dat)//map更新
         while((map_go->next != NULL) && (map_go->next->turn == 0))
         {
             map_go = map_go->next;
-            Printf_uart2("IDID:%d\n",map_go->id);
         }
         if(map_go->next == NULL)
             return 1;
         else
         {
             map_go = map_go->next;
-            map_work = map_go->next;
+            // map_work = map_go->next;
         }
     }
     else
