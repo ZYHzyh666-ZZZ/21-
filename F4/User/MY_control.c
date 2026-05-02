@@ -1,6 +1,5 @@
 #include "ALL_include.h"
 
-
 float Yaw_target = 0;
 
 My_mission_task task_mission_1[]=
@@ -224,6 +223,7 @@ void mission_1_2(void)//定目标
 	if(takeoff_once == 0)
 	{
 		postion_target_z = Default_height;
+		// LAZER_2_ON;
 		takeoff_once = 1;
 	}
 	// postion_target_z =  MY_fly.C_system.z + PID1_updata(location[0]);
@@ -232,11 +232,11 @@ void mission_1_2(void)//定目标
 	mode_Hold_Yaw(Yaw_target);				//保持航向角稳定
 	Program_Ctrl_User_Set_HXYcmps(velocity_target_x,velocity_target_y);
 
-	// if((ABS((int)Radar.Location_X - map_work->x) < 20) && (ABS((int)Radar.Location_Y - map_work->y) < 20))
-	// {
-    //     MY_Lazer_2_ON(1);
-	// 	state = MAP_updata(0);
-	// }
+	if((ABS((int)Radar.Location_X - map_work->x) < 25) && (ABS((int)Radar.Location_Y - map_work->y) < 25))
+	{
+        MY_Lazer_2_ON(1);
+		state = MAP_updata(0);
+	}
 
 	if((ABS((int)Radar.Location_X - map_go->x) < 15) && (ABS((int)Radar.Location_Y - map_go->y) < 15))
 	{

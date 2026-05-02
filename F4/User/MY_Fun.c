@@ -47,7 +47,7 @@ _position_st* map_work = __map_start;
 
 void MAP_init(s16 x,s16 y)//A点坐标21号
 {
-    u8 i = 50;
+    u8 i = 49;
 
     map[1].x = x - 6*i;
     map[1].y = y + 4*i;
@@ -154,7 +154,10 @@ u8 MAP_updata(u8 dat)//map更新
         if(map_go->next == NULL)
             return 1;
         else
+        {
             map_go = map_go->next;
+            map_work = map_go->next;
+        }
     }
     else
     {

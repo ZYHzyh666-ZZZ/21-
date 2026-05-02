@@ -163,14 +163,14 @@ int limit_pidout(float pid_k, float pidout, float max, float min)
 void MY_PID_Init(void)
 {
   /*定高PID参数初始化*/
-    _PID_Init(&PID_HIGH, 0.50f, 0.0f, 0.2f, 40.0f, -40.0f);
+    _PID_Init(&PID_HIGH, 0.55f, 0.0f, 0.2f, 40.0f, -40.0f);
 
   /*航向角PID参数初始化*/  
     _PID_Init(&PID_YAW, 0.008f, 0.0f, 0.001f, 22.0f, -22.0f);
 	
   /*PID参数初始化*/
-    _PID_Init(&PID_1, 0.6f, 0.0f, 0.01f, 20.0f, -20.0f);      //X环
-    _PID_Init(&PID_2, 0.6f, 0.0f, 0.01f, 20.0f, -20.0f);      //Y环
+    _PID_Init(&PID_1, 0.5f, 0.0f, 0.01f, 20.0f, -20.0f);      //X环
+    _PID_Init(&PID_2, 0.5f, 0.0f, 0.01f, 20.0f, -20.0f);      //Y环
     _PID_Init(&PID_3, 0.06f, 0.0f, 0.001f, 15.0f, -15.0f);    //旋转环
 }
 
