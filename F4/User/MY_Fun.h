@@ -11,6 +11,8 @@ struct _position_st{
     s16 y;
     _position_st* next;
     u8 turn;
+    u8 direction;               //1前   2后     3左    4右
+    s16 distance;
 } ;
 
 extern _position_st* map_go;
@@ -19,5 +21,6 @@ extern _position_st* map_work;
 void MAP_init(s16 x,s16 y);//A点坐标21号
 u8 MAP_updata(u8 dat);//map更新
 void fly_velocity_updata(void);
+void sow_judgment(void);
 
 #endif

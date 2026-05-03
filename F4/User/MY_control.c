@@ -7,7 +7,7 @@ My_mission_task task_mission_1[]=
     {mission_1_1,4.0f},
     {mission_1_2,3.0f},
     {mission_1_3,3.0f},
-	// {mission_1_4,1.0f},
+	{mission_1_4,1.0f},
 	// {mission_1_5,1.0f},
 	// {mission_1_6,5.0f},
 	// {mission_1_7,2.0f},
@@ -232,14 +232,8 @@ void mission_1_2(void)//定目标
 	mode_Hold_Yaw(Yaw_target);				//保持航向角稳定
 	Program_Ctrl_User_Set_HXYcmps(velocity_target_x,velocity_target_y);
 
-	if((ABS((int)Radar.Location_X - map_work->x) < 20) && (ABS((int)Radar.Location_Y - map_work->y) < 20))
-	{
-        MY_Lazer_2_ON(1);
-		Printf_uart2("ID:%d OK\n",map_work->id);
-		MAP_updata(0);
-	}
-
-	if((ABS((int)Radar.Location_X - map_go->x) < 13) && (ABS((int)Radar.Location_Y - map_go->y) < 13))
+	sow_judgment();
+	if((state == 0) && ((ABS((int)Radar.Location_X - map_go->x) < 13) && (ABS((int)Radar.Location_Y - map_go->y) < 13)))
 	{
 		MY_BEEP_ON(300);
 		state = MAP_updata(1);
@@ -277,6 +271,7 @@ void mission_1_3(void)//巡线
 
 void mission_1_4(void)//旋转
 {
+	return;
 	if(takeoff_once == 0)
 	{
 		postion_target_z = 145;

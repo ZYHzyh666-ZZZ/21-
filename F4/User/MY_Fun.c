@@ -11,35 +11,35 @@
 
 _position_st map[] = 
 {
-                    {NULL,NULL,NULL,NULL,NULL},  //凑数
-                    {1,0,0,&map[5], 1},          //1
-                    {2,0,0,&map[1], 1},          //2
-                    {3,0,0,&map[7], 1},          //3
-                    {4,0,0,&map[3], 1},          //4
-                    {5,0,0,&map[11],0},          //5
-                    {6,0,0,&map[2], 0},          //6
-                    {7,0,0,&map[9], 0},          //7
-                    {8,0,0,&map[4], 0},          //8
-                    {9,0,0,&map[13],0},          //9
-                    {10,0,0,&map[8], 0},         //10
-                    {11,0,0,&map[15],0},         //11
-                    {12,0,0,&map[6], 0},         //12
-                    {13,0,0,&map[17],0},         //13
-                    {14,0,0,&map[10],0},         //14
-                    {15,0,0,&map[22],0},         //15
-                    {16,0,0,&map[12],1},         //16
-                    {17,0,0,&map[16],1},         //17
-                    {18,0,0,&map[14],1},         //18
-                    {19,0,0,&map[18],0},         //19
-                    {20,0,0,&map[19],0},         //20
-                    {21,0,0,&map[20],0},         //21
-                    {22,0,0,&map[23],1},         //22
-                    {23,0,0,&map[24],0},         //23
-                    {24,0,0,&map[25],0},         //24    
-                    {25,0,0,&map[26],0},         //25
-                    {26,0,0,&map[27],0},         //26
-                    {27,0,0,&map[28],0},         //27
-                    {28,0,0,NULL,1},             //28
+                    {NULL,NULL,NULL,NULL  ,NULL,NULL,NULL},  //凑数
+                    {1  ,0  ,0  ,&map[5]  ,1  ,1  ,17},          //1
+                    {2  ,0  ,0  ,&map[1]  ,1  ,4  ,17},          //2
+                    {3  ,0  ,0  ,&map[7]  ,1  ,1  ,17},          //3
+                    {4  ,0  ,0  ,&map[3]  ,1  ,4  ,17},          //4
+                    {5  ,0  ,0  ,&map[11] ,0  ,3  ,17},          //5
+                    {6  ,0  ,0  ,&map[2]  ,0  ,4  ,17},          //6
+                    {7  ,0  ,0  ,&map[9]  ,0  ,3  ,17},          //7
+                    {8  ,0  ,0  ,&map[4]  ,0  ,4  ,17},          //8
+                    {9  ,0  ,0  ,&map[13] ,0  ,3  ,17},          //9
+                    {10 ,0  ,0  ,&map[8]  ,0  ,4  ,17},         //10
+                    {11 ,0  ,0  ,&map[15] ,0  ,3  ,17},         //11
+                    {12 ,0  ,0  ,&map[6]  ,0  ,4  ,17},         //12
+                    {13 ,0  ,0  ,&map[17] ,0  ,3  ,17},         //13
+                    {14 ,0  ,0  ,&map[10] ,0  ,4  ,17},         //14
+                    {15 ,0  ,0  ,&map[22] ,0  ,3  ,17},         //15
+                    {16 ,0  ,0  ,&map[12] ,1  ,1  ,17},         //16
+                    {17 ,0  ,0  ,&map[16] ,1  ,3  ,17},         //17
+                    {18 ,0  ,0  ,&map[14] ,1  ,1  ,17},         //18
+                    {19 ,0  ,0  ,&map[18] ,0  ,1  ,17},         //19
+                    {20 ,0  ,0  ,&map[19] ,0  ,1  ,17},         //20
+                    {21 ,0  ,0  ,&map[20] ,0  ,0  ,00},         //21
+                    {22 ,0  ,0  ,&map[23] ,1  ,3  ,17},         //22
+                    {23 ,0  ,0  ,&map[24] ,0  ,2  ,17},         //23
+                    {24 ,0  ,0  ,&map[25] ,0  ,2  ,17},         //24    
+                    {25 ,0  ,0  ,&map[26] ,0  ,2  ,17},         //25
+                    {26 ,0  ,0  ,&map[27] ,0  ,2  ,17},         //26
+                    {27 ,0  ,0  ,&map[28] ,0  ,2  ,17},         //27
+                    {28 ,0  ,0  ,NULL     ,1  ,2  ,17},         //28
 };
 
 _position_st* map_go = __map_start;
@@ -137,7 +137,7 @@ void MAP_init(s16 x,s16 y)//A点坐标21号
 u8 MAP_updata(u8 dat)//map更新
 {
     if(map_work->next == NULL && map_go->next == NULL)
-        return 2;
+        return 1;
 
     if(dat == 0 && map_work->next == NULL)
         return 1;
@@ -172,4 +172,55 @@ void fly_velocity_updata(void)
     velocity_target_y = PID2_updata(map_go->y - (int)Radar.Location_Y);
 
     ANO_DT_Send_MY_DATA(0xF6,4,velocity_target_x,velocity_target_y,map_go->x,map_go->y);
+}
+
+void sow_judgment(void)
+{
+    u8 __switch_flag = 0;
+    switch(map_work->direction)
+    {
+        case 1: //前
+        {
+            if((int)Radar.Location_X < map_work->x + map_work->distance)
+                __switch_flag = 1;
+            break;
+        }
+        case 2: //后
+        {
+            if((int)Radar.Location_X > map_work->x - map_work->distance)
+                __switch_flag = 1;
+            break;
+        }
+        case 3: //左
+        {
+            if((int)Radar.Location_Y < map_work->y + map_work->distance)
+                __switch_flag = 1;
+            break;
+        }
+        case 4: //右
+        {
+            if((int)Radar.Location_Y > map_work->y - map_work->distance)
+                __switch_flag = 1;
+            break;
+        }
+        case 0:
+        {
+            if((ABS((int)Radar.Location_X - map_work->x) < 20) && (ABS((int)Radar.Location_Y - map_work->y) < 20))
+            {
+                MY_Lazer_2_ON(1);
+                // Printf_uart2("ID:%d OK\n",map_work->id);
+                MAP_updata(0);
+            }
+            break;
+        }
+    }
+
+    if(__switch_flag == 1)
+    {
+        MY_Lazer_2_ON(1);
+        Printf_uart2("ID:%d OK\n",map_work->id);
+        MAP_updata(0);
+        // return 1;
+    }
+    // return 0;
 }
