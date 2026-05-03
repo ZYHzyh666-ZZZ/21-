@@ -1,8 +1,11 @@
 #include "Cemera.h"
 #include "ANO_uart_V8.h"
+#include "Drv_Uart.h"
+
+#define Radar_datadel(X) (X==0?1:-1)
 
 s8 mod = 0;
-s16 width = 0;
+s16 location_X = 0,location_Y = 0;
 s16 location = 0;
 
 u8 cemera_data_get[20] = {0};
@@ -12,16 +15,17 @@ void Cemera_DataAnl(u8* data, int data_len)
 {
 	switch(*data)
 	{
-		case 'A':
+		case 0x0A:
 		{
-			width = *(data+1)*100 + *(data+2)*10 + *(data+3);
-			location = *(data+4)*100 + *(data+5)*10 + *(data+6);
+//			width = *(data+1)*100 + *(data+2)*10 + *(data+3);
+//			location = *(data+4)*100 + *(data+5)*10 + *(data+6);
 			
-			ANO_Send_Data(0xF2,3,(int)width,(int)location,0x01);
+//			ANO_Send_Data(0xF2,3,(int)width,(int)location,0x01);
 		}
-		case 'B':
+		case 0x0B:
 		{
-			
+			location_X = *(data+1) << 8 | *(data+2);
+			location_Y = *(data+3) << 8 | *(data+4);
 		}
 		case 'C':
 		{
@@ -32,6 +36,12 @@ void Cemera_DataAnl(u8* data, int data_len)
 			
 		}
 	}
+	
+	if(*data == 0x0B)
+	{
+		ANO_Send_Data(0xF2,3,location_X,location_Y,0x01);
+		print_F4("@%c%c%3d%3d*",0x07,0x02,location_X,location_Y);
+	}
 }
 
 void Cemera_get_onebyte(u8 data)
@@ -39,7 +49,7 @@ void Cemera_get_onebyte(u8 data)
 	static u8 _data_len = 0, _data_cnt = 0;
 	static u8 rxstate = 0;
 
-//	DrvUart2SendBuf(&data,1);
+//	DrvUart6SendBuf(&data,1);
 	if (rxstate == 0 && data == 0xEF)     //֡ͷ1
     {
         rxstate = 1;
@@ -71,8 +81,6 @@ void Cemera_get_onebyte(u8 data)
     }
     else if (rxstate == 4 && data == 0xFE)
     {
-        // MY_Camera_print("ok\n");
-
         Cemera_DataAnl(cemera_data_get,_data_len);
         rxstate = 0;
     }

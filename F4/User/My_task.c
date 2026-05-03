@@ -399,8 +399,9 @@ void user_200Hz(TimerHandle_t xTimer)
         // Printf_uart4("Uart4\n");
         // Printf_uart6("Uart6\n");
         // MAP_updata(1);
-        Printf_uart2("%lf/%lf  %d/%d  %d/%d\n",Radar.Location_X,Radar.Location_Y,map_go->x,map_go->y,map_work->id,map_go->id);
-
+        // Printf_uart2("%lf/%lf  %d/%d  %d/%d\n",Radar.Location_X,Radar.Location_Y,map_go->x,map_go->y,map_work->id,map_go->id);
+        work_mod = 2;
+        Printf_uart2("%d/%d %d/%d\n",velocity_target_x,velocity_target_y,postion_begin_x,postion_begin_y);
 
     }
 

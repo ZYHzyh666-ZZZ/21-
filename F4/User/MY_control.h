@@ -63,7 +63,9 @@ void mission_2_8(void);
 
 
 #define Default_height 150			//默认高度cm
+
 extern u8 PID1_flag;
 extern u8 PID2_flag;
-
+extern s16 postion_begin_x;			//记录起飞坐标_X
+extern s16 postion_begin_y;			//记录起飞坐标_Y
 #endif

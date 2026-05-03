@@ -9,6 +9,7 @@
 #include "MY_F4_uart.h"
 #include "N100.h"
 #include "STP_23L.h"
+#include "Cemera.h"
 
 #include <stdarg.h>
 #include <stdlib.h>
@@ -25,7 +26,7 @@ void NoUse(u8 data){}
 #define U3GetOneByte	NoUse
 #define U4GetOneByte	STP23L_get_onebyte
 #define U5GetOneByte	NoUse
-#define U6GetOneByte	NoUse
+#define U6GetOneByte	Cemera_get_onebyte
 #define U7GetOneByte	N100_get_onebyte	
 /////////////////////////////////////////////////////////////////////////////////////////////////
 u8 U0TxDataTemp[256];

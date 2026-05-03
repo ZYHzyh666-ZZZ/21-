@@ -39,7 +39,7 @@ u8 All_Init()
 	//串口5初始化
 	DrvUart5Init(500000);
 	//串口6初始化
-	DrvUart6Init(500000);
+	DrvUart6Init(115200);
 	//串口7初始化
 	DrvUart7Init(921600);
 	MyDelayMs(100);

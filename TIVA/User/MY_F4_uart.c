@@ -63,7 +63,7 @@ void F4_data_handle(void)	//数据处理函数
 	
 	AHRS_yaw_change = MY_N100.AHRS.Yaw-90 < -180?(MY_N100.AHRS.Yaw-90 + 360):MY_N100.AHRS.Yaw-90;
 //	ANO_Send_Data(0x32,3,(int)Fly_postion.x,(int)Fly_postion.y,(int)Fly_postion.z);
-	ANO_Send_Data(0xF1,4,(int)Fly_postion.x,(int)Fly_postion.y,(int)Fly_postion.z,(int)(AHRS_yaw_change));
+	ANO_Send_Data(0xF1,5,(int)Fly_postion.x,(int)Fly_postion.y,(int)Fly_postion.z,(int)(AHRS_yaw_change),0x01);
 	ANO_Send_Data(0x03,4,(int)(MY_N100.AHRS.Roll*100),(int)(MY_N100.AHRS.Pitch*100),(int)((AHRS_yaw_change)*100),0x01);
 	
 //	print_u1("F4:%d/%d/%d\r\n",Fly_postion.x,Fly_postion.y,Fly_postion.z);

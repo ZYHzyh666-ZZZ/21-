@@ -171,7 +171,7 @@ void MY_PID_Init(void)
   /*PID参数初始化*/
     _PID_Init(&PID_1, 0.5f, 0.0f, 0.01f, 20.0f, -20.0f);      //X环
     _PID_Init(&PID_2, 0.5f, 0.0f, 0.01f, 20.0f, -20.0f);      //Y环
-    _PID_Init(&PID_3, 0.06f, 0.0f, 0.001f, 15.0f, -15.0f);    //旋转环
+    _PID_Init(&PID_3, 0.09f, 0.0f, 0.001f, 20.0f, -20.0f);    //锁定
 }
 
 

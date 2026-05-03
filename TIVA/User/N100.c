@@ -106,7 +106,7 @@ void N100_DataAnl(u8* data, int data_len)
 			MY_N100.AHRS.Yaw = MY_N100.AHRS.Yaw+90 > 180?(MY_N100.AHRS.Yaw+90 - 360):MY_N100.AHRS.Yaw+90;
 			
 			if(MY_N100.AHRS.Roll != 0 && MY_N100.AHRS.Pitch != 0 && MY_N100.AHRS.Yaw != 0)
-				print_F4("@%5d%5d%5d*",(int)((MY_N100.AHRS.Roll+180)*100),(int)((MY_N100.AHRS.Pitch+90)*100),(int)((MY_N100.AHRS.Yaw+180)*100));
+				print_F4("@%c%c%5d%5d%5d*",0x10,0x01,(int)((MY_N100.AHRS.Roll+180)*100),(int)((MY_N100.AHRS.Pitch+90)*100),(int)((MY_N100.AHRS.Yaw+180)*100));
 			break;
 		}
 		case cmd_INS:

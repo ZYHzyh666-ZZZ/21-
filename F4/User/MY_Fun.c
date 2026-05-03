@@ -4,6 +4,9 @@
 #define __dat_work  map_work
 #define __dat_go    map_go
 
+u16 Camera_X = 0;
+u16 Camera_Y = 0;
+
 /*
 21   20  19  18  14  10  8   4   3   7   9   13  17  16  12  6   2   1   5   11  15  22  23  24  25  26  27  28
 0    0   0   1   0   0   0   1   1   0   0   0   1   1   0   0   1   1   0   0   0   1   0   0   0   0   0   1
@@ -44,6 +47,8 @@ _position_st map[] =
 
 _position_st* map_go = __map_start;
 _position_st* map_work = __map_start;
+
+u8 work_mod = 0;
 
 void MAP_init(s16 x,s16 y)//A点坐标21号
 {
@@ -168,8 +173,33 @@ u8 MAP_updata(u8 dat)//map更新
 
 void fly_velocity_updata(void)
 {
-    velocity_target_x = PID1_updata(map_go->x - (int)Radar.Location_X);
-    velocity_target_y = PID2_updata(map_go->y - (int)Radar.Location_Y);
+    switch (work_mod)
+    {
+        case 0:
+            /* code */
+            break;
+        case 1:         //A定点
+            velocity_target_x = PID3_updata(postion_A_X - (int)Radar.Location_X);
+            velocity_target_y = PID3_updata(postion_A_Y - (int)Radar.Location_Y);
+            /* code */
+            break;
+        case 2:         //A闭环
+            velocity_target_x = PID3_updata(camera_A_X - Camera_X);
+            velocity_target_y = PID3_updata(camera_A_Y - Camera_Y);
+            /* code */
+            break;
+        case 3:         //播撒
+            velocity_target_x = PID1_updata(map_go->x - (int)Radar.Location_X);
+            velocity_target_y = PID2_updata(map_go->y - (int)Radar.Location_Y);
+            /* code */
+            break;
+        case 4:         //起点闭环
+            velocity_target_x = PID1_updata(postion_begin_x - (int)Radar.Location_X);
+            velocity_target_y = PID2_updata(postion_begin_y - (int)Radar.Location_Y);
+            /* code */
+        default:
+            break;
+    }
 
     ANO_DT_Send_MY_DATA(0xF6,4,velocity_target_x,velocity_target_y,map_go->x,map_go->y);
 }
