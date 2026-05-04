@@ -20,11 +20,15 @@ typedef struct
 
     double YAW;         //雷达航向角数据
 
+    u8  work_state;         //工作状态      0 失联  1 正常  2 飘飞
+    u16  work_ms_cnt;        //工作时间
+
 }Radar_struct;
 
 extern Radar_struct Radar;
 
 void Radar_init(void);              //初始化
 void Radar_GetOneByte(u8 data);
+void Radar_work_judgment(double s);
 
 #endif

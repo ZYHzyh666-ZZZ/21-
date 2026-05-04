@@ -15,11 +15,7 @@
  * 开源不易，生活更不容易，希望大家互相尊重、互帮互助，共同进步。
  * 只有您的支持，匿名才能做得更好。  
 ===========================================================================*/
-#include "LX_FC_EXT_Sensor.h"
-#include "Drv_AnoOf.h"
-#include "ANO_DT_LX.h"
-#include "T265.h"
-#include "Drv_Uart.h"
+#include "ALL_include.h"
 
 #define EXT_choose	1    //通用传感器选择    1 光流   /  2  T265
 
@@ -86,7 +82,9 @@ static inline void General_Velocity_Data_Handle()
 				ext_sens.gen_vel.st_data.hca_velocity_cmps[0] = 0x8000;
 				ext_sens.gen_vel.st_data.hca_velocity_cmps[1] = 0x8000;
 			}
-			
+			ANO_DT_Send_MY_DATA(0xF2,4, ano_of.of1_dx,
+										ano_of.of1_dy
+								);
 //			/*------------------------位置积分-----------------------*/
 //			 ext_sens.gen_pos.st_data.ulhca_pos_cm[0] = (int)ano_x;
 //			 ext_sens.gen_pos.st_data.ulhca_pos_cm[1] = (int)ano_y;

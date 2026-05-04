@@ -56,7 +56,7 @@ u8 All_Init()
 	//初始化定时中断
 	// DrvTimerFcInit();
 	//地面站初始化
-	HMI_other_init();
+	// HMI_other_init();
 
 	//初始化完成，返回1
 	// LAZER_1_ON;

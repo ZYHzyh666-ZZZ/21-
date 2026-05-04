@@ -44,26 +44,30 @@ void HMI_Receive_Data(u8 data)
 {
     static u8 HMI_state = 0;
     static u8 HMI_index = 0;
-    if (HMI_state == 0 && data == 0xEF)    //帧头1
-    {   
-        HMI_state = 1;
-        HMI_index = 0;
-    }
-    else if (HMI_state == 1)
+    if(data >= 0x01 && data <= 0x1C)
     {
-        MY_HMI.data_in[HMI_index++] = data;
-        if(data == 0xFE)                    //检测帧尾
-        {
-            HMI_Data();
-            HMI_state = 0;
-        }
-        else if(HMI_index >= 40)            //数据过长，复位
-            HMI_state = 0;
+        map[data].work = 0;
     }
-	else 
-	{		
-		HMI_state = 0;	
-	}
+    // if (HMI_state == 0 && data == 0xEF)    //帧头1
+    // {   
+    //     HMI_state = 1;
+    //     HMI_index = 0;
+    // }
+    // else if (HMI_state == 1)
+    // {
+    //     MY_HMI.data_in[HMI_index++] = data;
+    //     if(data == 0xFE)                    //检测帧尾
+    //     {
+    //         HMI_Data();
+    //         HMI_state = 0;
+    //     }
+    //     else if(HMI_index >= 40)            //数据过长，复位
+    //         HMI_state = 0;
+    // }
+	// else 
+	// {		
+	// 	HMI_state = 0;	
+	// }
 }
 
 /**

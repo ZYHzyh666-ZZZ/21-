@@ -13,14 +13,16 @@ struct _position_st{
     u8 turn;
     u8 direction;               //1前   2后     3左    4右
     s16 distance;
+    s16 work;
 } ;
 
-#define postion_A_X -50   
-#define postion_A_Y -180
+#define postion_A_X 50   
+#define postion_A_Y 204
 
 #define camera_A_X 215
 #define camera_A_Y 278
 
+extern _position_st map[];
 extern _position_st* map_go;
 extern _position_st* map_work;
 extern u8 work_mod ;

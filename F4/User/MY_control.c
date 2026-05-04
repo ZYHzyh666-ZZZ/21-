@@ -156,8 +156,7 @@ void mission_1_1(void)//起飞
 		Yaw_target = N100.Yaw;
 		postion_begin_x = Radar.Location_X;
 		postion_begin_y = Radar.Location_Y;
-
-		MAP_init(Radar.Location_X,Radar.Location_Y);
+		MAP_init(postion_begin_x + postion_A_X,postion_begin_y + postion_A_Y);
 
 		ANO_DT_SendString(1,"mod1_begin");
 		ANO_DT_SendString(2,"map create");	
@@ -185,23 +184,23 @@ void mission_1_2(void)//定目标
 		postion_target_z = Default_height;
 		work_mod = 1;
 		takeoff_once = 1;
+		LAZER_2_ON;
 	}
 	Set_High(postion_target_z);
 	mode_Hold_Yaw(Yaw_target);				//保持航向角稳定
+
 	Program_Ctrl_User_Set_HXYcmps(velocity_target_x,velocity_target_y);
 
-	sow_judgment();
-	if((state == 0) && ((ABS((int)Radar.Location_X - map_go->x) < 13) && (ABS((int)Radar.Location_Y - map_go->y) < 13)))
+	if(((ABS(postion_begin_x + postion_A_X - (int)Radar.Location_X) < 10) && (ABS(postion_begin_y + postion_A_Y - (int)Radar.Location_Y) < 10)) && _time_ok(task_1))
 	{
-		MY_BEEP_ON(300);
-		state = MAP_updata(1);
-	}
-	if(state == 1 && _time_ok(task_1))
-	{
+		Move_stop();
+
 		task_1.finish = 1;
 		takeoff_once = 0;
 		work_mod = 0;
 		ANO_DT_SendString(2,"Find A OK!");
+		ANO_DT_SendString(2,"map create");	
+
 		return;
 	}
 }
@@ -211,8 +210,9 @@ void mission_1_3(void)//播撒
 	if(takeoff_once == 0)
 	{
 		postion_target_z = Default_height;
-		work_mod = 2;
+		work_mod = 3;
 		takeoff_once = 1;
+		state = 0;
 	}
 	Set_High(postion_target_z);
 	mode_Hold_Yaw(Yaw_target);				//保持航向角稳定
@@ -221,7 +221,7 @@ void mission_1_3(void)//播撒
 	sow_judgment();
 	if((state == 0) && ((ABS((int)Radar.Location_X - map_go->x) < 13) && (ABS((int)Radar.Location_Y - map_go->y) < 13)))
 	{
-		MY_BEEP_ON(300);
+		MY_BEEP_ON(200);
 		state = MAP_updata(1);
 	}
 	if(state == 1 && _time_ok(task_1))
@@ -240,7 +240,7 @@ void mission_1_4(void)//返回
 	{
 		postion_target_z = Default_height;
 		takeoff_once = 1;
-		work_mod = 1;
+		work_mod = 4;
 	}
 
 	Set_High(postion_target_z);
@@ -271,6 +271,7 @@ void mission_1_5(void)//降落
 	}
 
 	Set_High(postion_target_z);
+	Program_Ctrl_User_Set_HXYcmps(velocity_target_x,velocity_target_y);
 	if(ano_of.of_alt_cm < 25 && _time_ok(task_1))
 	{
 		task_1.finish = 1;
@@ -404,11 +405,12 @@ void mission_2_1(void)//起飞
 		Yaw_target = N100.Yaw;
 		postion_begin_x = Radar.Location_X;
 		postion_begin_y = Radar.Location_Y;
+		MAP_init(postion_begin_x + postion_A_X,postion_begin_y + postion_A_Y);
 
-		MAP_init(Radar.Location_X,Radar.Location_Y);
+		// MAP_init(Radar.Location_X,Radar.Location_Y);
 
 		ANO_DT_SendString(1,"mod2_begin");
-		ANO_DT_SendString(2,"map create");	
+		// ANO_DT_SendString(2,"map create");	
 	}
 	Set_High(postion_target_z);
 	mode_Hold_Yaw(Yaw_target);				//保持航向角稳定
@@ -436,19 +438,19 @@ void mission_2_2(void)//锁定
 	}
 	Set_High(postion_target_z);
 	mode_Hold_Yaw(Yaw_target);				//保持航向角稳定
-	if(work_mod == 1 && ((ABS(postion_begin_x + postion_A_X - (int)Radar.Location_X) < 15) && ((postion_begin_y + postion_A_Y - (int)Radar.Location_Y) < 15)))
-		work_mod = 2;
 
 	Program_Ctrl_User_Set_HXYcmps(velocity_target_x,velocity_target_y);
 
-	if(((ABS(camera_A_X - Camera_X) < 10) && ((camera_A_Y - Camera_Y) < 10)) && _time_ok(task_2))
+	if(((ABS(postion_begin_x + postion_A_X - (int)Radar.Location_X) < 8) && (ABS(postion_begin_y + postion_A_Y - (int)Radar.Location_Y) < 8)) && _time_ok(task_2))
 	{
-		postion_begin_x = Radar.Location_X;
-		postion_begin_y = Radar.Location_Y;
+		Move_stop();
+
 		task_2.finish = 1;
 		takeoff_once = 0;
 		work_mod = 0;
 		ANO_DT_SendString(2,"Find A OK!");
+		ANO_DT_SendString(2,"map create");	
+
 		return;
 	}
 }

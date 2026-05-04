@@ -40,7 +40,7 @@ void drvU6DataCheck(void);
 /*-------------------÷ÿ∂®“Âprintf------------------*/
 void NoUse(char *format, ...);
 
-#define MY_HMI_print NoUse
+#define MY_HMI_print Printf_uart2
 
 void Printf_uart1(char *format, ...);
 void Printf_uart2(char *format, ...);

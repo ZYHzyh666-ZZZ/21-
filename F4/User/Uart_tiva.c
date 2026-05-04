@@ -50,7 +50,8 @@ void Tiva_Data(void) //处理接收的数据
 			Camera_X = num(Tiva_data_in[4])*100 + num(Tiva_data_in[5])*10 + num(Tiva_data_in[6])*1;
 			// Printf_uart2("%d,%d\n",Camera_X,Camera_Y);
 			ANO_DT_Send_MY_DATA(0xF1,2,Camera_X,Camera_Y);
-			fly_velocity_updata();
+			if(work_mod == 2)
+				fly_velocity_updata();
 			break;
 		}
 		default:

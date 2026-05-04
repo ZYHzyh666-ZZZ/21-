@@ -57,6 +57,11 @@ void Radar_Updata(void)
             Radar.Velocity_X /= 10.0f;
             Radar.Velocity_Y /= 10.0f;
             Radar.Velocity_Z /= 10.0f;
+
+            Radar.Velocity_X *= -1;
+            Radar.Velocity_Y *= -1;
+            Radar.Velocity_Z *= 1;
+
             break;
         }
         case 0x0B://IMU速度数据
@@ -70,10 +75,20 @@ void Radar_Updata(void)
 
     if(buf[0] == 0x0A)
     {
-		ANO_DT_Send_MY_DATA(0xF7,2, (int)(Radar.Location_X),
-                                    (int)(Radar.Location_Y)
+        Radar.work_ms_cnt = 0;
+        if(ABS((int)Radar.Location_X) > 1000 || ABS((int)Radar.Location_Y) > 1000 || ABS((int)Radar.Velocity_X) > 100 || ABS((int)Radar.Velocity_Y) > 100)
+        {
+            Radar.work_state = 2;
+        }
+        else
+        {
+            Radar.work_state = 1;
+        }
+		ANO_DT_Send_MY_DATA(0xF7,4, (int)(Radar.Location_X),
+                                    (int)(Radar.Location_Y),
+                                    (int)(Radar.Velocity_X),
+                                    (int)(Radar.Velocity_Y)
                             );
-        
         fly_velocity_updata();
         // Printf_uart2("%f/%f/%f\n",Radar.Location_X*100,Radar.Location_Y*100,Radar.Location_Z*100);
 
@@ -118,4 +133,31 @@ void Radar_GetOneByte(u8 data)
     {
         state = 0;		//异常，重新接收
     }
+}
+
+void Radar_work_judgment(double s)
+{
+    static u16 error_ms = 0;
+
+    Radar.work_ms_cnt += (int)(s*1000);
+    if(Radar.work_ms_cnt >= 100) //100ms无响应
+    {
+        Radar.work_state = 0;
+        if(Radar.work_ms_cnt >= 1100)   //1s返回上位机消息
+        {
+            Radar.work_ms_cnt = 100;
+            ANO_DT_SendString(1,"  Radar lost!!");
+        }
+    }
+
+    if(Radar.work_state == 2)
+    {
+        if(error_ms++ >= 1000)
+        {
+            ANO_DT_SendString(1,"  Radar error!!");
+            error_ms = 0;
+        }
+    }
+    else
+        error_ms = 0;
 }

@@ -62,7 +62,7 @@ void mission_2_7(void);
 void mission_2_8(void);
 
 
-#define Default_height 150			//默认高度cm
+#define Default_height 100			//默认高度cm
 
 extern u8 PID1_flag;
 extern u8 PID2_flag;

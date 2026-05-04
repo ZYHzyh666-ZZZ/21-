@@ -309,6 +309,10 @@ void ESC_Out_task(void *pvParameters)
     }
 }
 
+static float ANO_work[3] = {0};
+
+static u8 flag = 0, green_last = 0;
+
 /**
   * 函数作用：  外部传感器数据处理函数
   * 参数1：     参数句柄
@@ -329,6 +333,8 @@ void ANO_Exchange_task(void *pvParameters)
             times_count = 0;
         }
         LX_FC_EXT_Sensor_Task(0.001f);
+        if(flag == 1)
+            Radar_work_judgment(0.001f);
 
         LED_1ms_DRV();                          //凌霄LED同步
         vTaskDelay(1);
@@ -354,7 +360,8 @@ void User_task(void *pvParameters)
 	while(1)
     {		
         task_run(mission_period);               //任务运行
-		MY_HMI.HMI_time += mission_period;
+        fly_velocity_updata();
+		// MY_HMI.HMI_time += mission_period;
 
 		Work_time = Work_time + ((float)mission_period)/1000;
 		MY_work_time_update(((float)mission_period)/1000);
@@ -377,15 +384,12 @@ void User_task(void *pvParameters)
 // static s16 location_out = 0;
 // static s16 width_out = 0;
 
-static float ANO_work[3] = {0};
-
-static u8 flag = 0, green_last = 0;
 void user_200Hz(TimerHandle_t xTimer)
 {
     if(User_times_count++ == 200)//1000ms
     {
         User_times_count = 0;
-        // MAP_updata(1);
+        MAP_updata(1);
 
         // MY_Lazer_2_ON(2);
     }
@@ -399,10 +403,9 @@ void user_200Hz(TimerHandle_t xTimer)
         // Printf_uart4("Uart4\n");
         // Printf_uart6("Uart6\n");
         // MAP_updata(1);
-        // Printf_uart2("%lf/%lf  %d/%d  %d/%d\n",Radar.Location_X,Radar.Location_Y,map_go->x,map_go->y,map_work->id,map_go->id);
-        work_mod = 2;
-        Printf_uart2("%d/%d %d/%d\n",velocity_target_x,velocity_target_y,postion_begin_x,postion_begin_y);
-
+        Printf_uart2("%lf/%lf  %d/%d  %d/%d\n",Radar.Location_X,Radar.Location_Y,map_go->x,map_go->y,map_work->id,map_go->id);
+        // Printf_uart2("%d/%d %d/%d %d\n",velocity_target_x,velocity_target_y,postion_begin_x,postion_begin_y,work_mod);
+        // Printf_uart2("1点:%d,%d\n",map[1].x,map[1].y);
     }
 
     if(ANO_work[2] > 0.09f && flag == 0)
