@@ -12,8 +12,8 @@
 char camera_data[20] = {0};
 u8 camera_flag[2] = {0}, len = 0, count_data = 0;
 
-s16 width[2] = {0};
-s16 location[2] = {0};
+// s16 width[2] = {0};
+// s16 location[2] = {0};
 u8 rx_flag[2] = {0};
 
 void Camera_Data(void) //处理接收的数据              

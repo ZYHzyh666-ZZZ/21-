@@ -174,7 +174,7 @@ void ANO_task(void *pvParameters)//
   */
 void Basic_task(void *pvParameters)
 {
-    MY_Lazer_1_ON(4);
+    MY_Lazer_1_ON(0);
 	while(1)
     {		
         KEY_updata();							//MY_key  
@@ -389,7 +389,7 @@ void user_200Hz(TimerHandle_t xTimer)
     if(User_times_count++ == 200)//1000ms
     {
         User_times_count = 0;
-        MAP_updata(1);
+        // MAP_updata(1);
 
         // MY_Lazer_2_ON(2);
     }
@@ -403,14 +403,16 @@ void user_200Hz(TimerHandle_t xTimer)
         // Printf_uart4("Uart4\n");
         // Printf_uart6("Uart6\n");
         // MAP_updata(1);
-        Printf_uart2("%lf/%lf  %d/%d  %d/%d\n",Radar.Location_X,Radar.Location_Y,map_go->x,map_go->y,map_work->id,map_go->id);
-        // Printf_uart2("%d/%d %d/%d %d\n",velocity_target_x,velocity_target_y,postion_begin_x,postion_begin_y,work_mod);
-        // Printf_uart2("1µã:%d,%d\n",map[1].x,map[1].y);
+        Printf_uart2("%lf/%lf  %d/%d  %d/%d\n",Radar.Location_X,Radar.Location_Y,map_work->id,map_go->id,postion_begin_x,postion_begin_y+number*10);
+        // Printf_uart2("%d/%d %d/%d %d//%d\n",velocity_target_x,velocity_target_y,postion_begin_x,postion_begin_y,work_mod);
+        Printf_uart2("1µã:%d,%d\n",map[1].x,map[1].y);
+        // Printf_uart2("%fV\t%fA\t%fW\n",Bus_data,Current_data/1000,Pow_data/1000);
+
     }
 
     if(ANO_work[2] > 0.09f && flag == 0)
     {
-        GPIO_SetBits(Radar_GPIO_Work, Radar_Pin_Work);
+        // GPIO_SetBits(Radar_GPIO_Work, Radar_Pin_Work);
         ANO_DT_SendString(1,"Radar_open");
         // Printf_uart2("Radar_open\n");
         flag = 1;

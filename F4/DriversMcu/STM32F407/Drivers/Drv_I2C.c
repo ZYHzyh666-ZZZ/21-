@@ -255,9 +255,10 @@ void Drv_I2C_Init(void)
 // }
 
 /* 简单示例：从从机地址0x50读取一个字节 */
+float Bus_data, Pow_data, Current_data;
+
 void INA226_Read(uint16_t* data)
 {
-	float Bus_data, Pow_data, Current_data;
     Bus_data = (float)I2C_Read2Byte(Bus_V_Reg);
 	Bus_data *= 1.25;
 	Bus_data /= 1000;
@@ -270,6 +271,5 @@ void INA226_Read(uint16_t* data)
 	Current_data = (float)I2C_Read2Byte(Current_Reg);
 	Current_data *= 3;
 	
-//	Printf_uart2("%fV\t%fA\t%fW\n",Bus_data,Current_data/1000,Pow_data/1000);
 }
 

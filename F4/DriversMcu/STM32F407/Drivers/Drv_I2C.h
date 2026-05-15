@@ -31,5 +31,6 @@
 void Drv_I2C_Init(void);
 void INA226_Read(uint16_t* data);
 
+extern float Bus_data, Pow_data, Current_data;
 
 #endif

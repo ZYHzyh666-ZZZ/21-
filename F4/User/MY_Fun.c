@@ -7,6 +7,10 @@
 u16 Camera_X = 0;
 u16 Camera_Y = 0;
 
+u16 location = 0;
+u16 width = 0;
+u8 number = 0;
+
 /*
 21   20  19  18  14  10  8   4   3   7   9   13  17  16  12  6   2   1   5   11  15  22  23  24  25  26  27  28
 0    0   0   1   0   0   0   1   1   0   0   0   1   1   0   0   1   1   0   0   0   1   0   0   0   0   0   1
@@ -187,12 +191,13 @@ void fly_velocity_updata(void)
             /* code */
             break;
         }
-        case 2:         //A闭环
+        case 2:         //竖杆识别
         {
-            // velocity_target_x = PID3_updata(camera_A_X - Camera_X);
-            // velocity_target_y = PID3_updata(camera_A_Y - Camera_Y);
-            velocity_target_x = 0;
-            velocity_target_y = 0;
+            velocity_target_x = (int)PID3_updata(width_data - width) * 0.5;
+            velocity_target_y = (int)PID3_updata(location_data - location) * 0.3;
+
+            // velocity_target_x = 0;
+            // velocity_target_y = 0;
             /* code */
             break;
         }
@@ -206,7 +211,7 @@ void fly_velocity_updata(void)
         case 4:         //起点闭环
         {
             velocity_target_x = PID3_updata(postion_begin_x - (int)Radar.Location_X);
-            velocity_target_y = PID3_updata(postion_begin_y - (int)Radar.Location_Y);
+            velocity_target_y = PID3_updata(postion_begin_y + number*10 - (int)Radar.Location_Y);
             /* code */
         }
         default:

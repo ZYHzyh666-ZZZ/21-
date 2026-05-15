@@ -22,11 +22,12 @@ u8 All_Init()
 	DrvPwmOutInit();
 	//雷达初始化
 	Radar_init();
+	GPIO_SetBits(Radar_GPIO_Work, Radar_Pin_Work);
 	MyDelayMs(100);
 	
 	DrvUart1Init(500000);
 	//串口2初始化，函数参数为波特率
-	DrvUart2Init(500000);
+	DrvUart2Init(115200);
 	//串口3初始化(sbus)
 	// DrvUart3Init(115200);
 	//串口4

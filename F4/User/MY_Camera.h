@@ -5,8 +5,8 @@
 
 extern u8 camera_flag[2];
 
-extern s16 width[2];
-extern s16 location[2];
+// extern s16 width[2];
+// extern s16 location[2];
 
 void Camera_Data(void); //处理接收的数据              
 void Camera_Receive_Data(uint8_t data); 

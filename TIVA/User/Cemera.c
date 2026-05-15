@@ -6,7 +6,10 @@
 
 s8 mod = 0;
 s16 location_X = 0,location_Y = 0;
+
 s16 location = 0;
+s16 width = 0;
+s16 number = 0;
 
 u8 cemera_data_get[20] = {0};
 u8 sum_data = 0;
@@ -24,23 +27,26 @@ void Cemera_DataAnl(u8* data, int data_len)
 		}
 		case 0x0B:
 		{
-			location_X = *(data+1) << 8 | *(data+2);
-			location_Y = *(data+3) << 8 | *(data+4);
+
 		}
-		case 'C':
+		case 0x0C:
 		{
-			
+			location = *(data+1) << 8 | *(data+2);
+			width = *(data+3) << 8 | *(data+4);
+			number = *(data+6);
+			if(number == 0xFF)
+				number = 0;
 		}
-		case 'D':
+		case 0x0D:
 		{
 			
 		}
 	}
 	
-	if(*data == 0x0B)
+	if(*data == 0x0C)
 	{
-		ANO_Send_Data(0xF2,3,location_X,location_Y,0x01);
-		print_F4("@%c%c%3d%3d*",0x07,0x02,location_X,location_Y);
+		ANO_Send_Data(0xF2,4,location,width,number,0x01);
+		print_F4("@%c%c%3d%3d%1d*",0x08,0x02,location,width,number);
 	}
 }
 

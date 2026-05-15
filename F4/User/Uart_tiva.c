@@ -46,10 +46,12 @@ void Tiva_Data(void) //处理接收的数据
 		}
 		case 0x02:
 		{
-			Camera_Y = num(Tiva_data_in[1])*100 + num(Tiva_data_in[2])*10 + num(Tiva_data_in[3])*1;
-			Camera_X = num(Tiva_data_in[4])*100 + num(Tiva_data_in[5])*10 + num(Tiva_data_in[6])*1;
+			location = num(Tiva_data_in[1])*100 + num(Tiva_data_in[2])*10 + num(Tiva_data_in[3])*1;
+			width = num(Tiva_data_in[4])*100 + num(Tiva_data_in[5])*10 + num(Tiva_data_in[6])*1;
+			if(num(Tiva_data_in[7]) != 0)
+				number = num(Tiva_data_in[7]);
 			// Printf_uart2("%d,%d\n",Camera_X,Camera_Y);
-			ANO_DT_Send_MY_DATA(0xF1,2,Camera_X,Camera_Y);
+			ANO_DT_Send_MY_DATA(0xF1,3,location,width,number);
 			if(work_mod == 2)
 				fly_velocity_updata();
 			break;
